@@ -1,10 +1,17 @@
 # Freelance Solutions Portfolio
 
-**Eight practical software demonstrations for small-business workflows** — spreadsheets, analytics, API exports, lead review, landing pages, document generation, data auditing and offline change detection.
+**Practical software for small-business workflows** — clean messy spreadsheets, turn exports into decisions, generate consistent documents, audit data quality and automate repetitive operational tasks.
 
-[Live browser showcase](https://wellingtonmax.github.io/freelance-solutions-portfolio/) · [Showcase HTML source](index.html) · [How to evaluate the work](CLIENT_START_HERE.md) · [Automated test workflow](.github/workflows/portfolio-ci.yml) · [Security policy](SECURITY.md)
+[▶ Open the live showcase](https://wellingtonmax.github.io/freelance-solutions-portfolio/) · [How to evaluate the work](CLIENT_START_HERE.md) · [Automated tests](.github/workflows/portfolio-ci.yml) · [Security policy](SECURITY.md)
 
-> **Portfolio in progress.** These are original **fictional demonstrations**, not completed paid engagements or customer testimonials. Development is **AI-assisted**; human review is required before commercial use. The presence of code in `main` does **not** mean a project is production-ready, hosted or independently security-certified.
+## What this portfolio demonstrates
+
+- **Data cleanup and auditing:** find duplicates, invalid records and inconsistent CRM or spreadsheet exports.
+- **Reporting and decision support:** convert transaction and lead data into clear metrics and review queues.
+- **API and document workflows:** export structured data to CSV and generate consistent quotations from reusable templates.
+- **Small internal tools:** focused browser and command-line utilities designed around a specific operational problem, with sample data, tests and documented limitations.
+
+Each project is presented as a working demonstration with a fictional business brief, sample input, expected output and verification steps. The demos use synthetic data and AI-assisted development; they are portfolio samples rather than paid client engagements. Production deployment, integrations and security hardening are scoped separately for each real workflow.
 
 ## Save and inspect demo results
 
