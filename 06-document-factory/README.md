@@ -1,5 +1,7 @@
 # 06 — Document Factory
 
+**[Watch the 35-second demo video](document-factory-demo.mp4)** — structured fictional JSON in, printable quotation out.
+
 **Fictional brief:** An operations team wants repeatable quotes from structured input rather than copying prices and names into documents manually.
 
 **Deliverable:** an offline, printable HTML quotation using strict JSON input, decimal arithmetic, HTML escaping, and exclusive output creation. No external templates, JavaScript, browser requests, invoices, PDFs or emails are generated automatically.
