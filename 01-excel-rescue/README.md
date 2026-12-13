@@ -1,5 +1,7 @@
 # Excel Rescue — CRM CSV Cleanup
 
+**[Watch the 36-second demo video](excel-rescue-demo.mp4)** — messy fictional CSV in, clean file and rejected-row audit trail out.
+
 ## Authenticated local web app
 
 **New: executable local application with user login, SQLite storage, private job history and CSV downloads.** This is a single-computer prototype, not a public hosted service. See **[WEBAPP.md](WEBAPP.md)** for exact setup, tests and security limitations.
