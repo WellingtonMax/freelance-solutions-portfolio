@@ -1,5 +1,7 @@
 # Sales Intelligence — Offline KPI Dashboard
 
+**[Watch the 41-second demo video](sales-intelligence-demo.mp4)** — fictional sales CSV in, KPIs and HTML report out.
+
 **Client problem:** sales CSV exports contain numbers but not usable insights.
 
 **Deliverables:** JSON KPIs, stand-alone HTML report, readable Python source and repeatable unit tests.

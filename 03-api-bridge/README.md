@@ -1,5 +1,7 @@
 # API Bridge — Authorized JSON API to CSV
 
+**[Watch the 35-second demo video](api-bridge-demo.mp4)** — authorized fictional JSON API data in, clean CSV out.
+
 **Client problem:** manual copying of data from an existing JSON API into spreadsheets.
 
 **Deliverable:** reusable command-line exporter with hostname allowlist, HTTPS-only policy, timeout, bounded retries, response-size cap, configurable fields and CSV formula escaping. No third-party packages.
