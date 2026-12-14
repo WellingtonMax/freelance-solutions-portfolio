@@ -1,0 +1,667 @@
+appointment_id,date,start_time,duration_minutes,professional,service_type,status
+A0001,2026-11-02,08:00,30,Dr. Almeida (fictional),consultation,completed
+A0002,2026-11-02,08:40,30,Dr. Almeida (fictional),consultation,completed
+A0003,2026-11-02,09:10,30,Dr. Almeida (fictional),consultation,completed
+A0004,2026-11-02,09:50,30,Dr. Almeida (fictional),consultation,completed
+A0005,2026-11-02,10:50,50,Dr. Almeida (fictional),consultation,no_show
+A0006,2026-11-02,12:10,50,Dr. Almeida (fictional),consultation,completed
+A0007,2026-11-02,13:55,60,Dr. Almeida (fictional),consultation,completed
+A0008,2026-11-02,15:10,30,Dr. Almeida (fictional),consultation,completed
+A0009,2026-11-02,16:25,50,Dr. Almeida (fictional),consultation,no_show
+A0010,2026-11-02,08:00,30,Dr. Barros (fictional),follow-up,completed
+A0011,2026-11-02,09:40,60,Dr. Barros (fictional),follow-up,completed
+A0012,2026-11-02,10:55,50,Dr. Barros (fictional),follow-up,completed
+A0013,2026-11-02,12:00,30,Dr. Barros (fictional),follow-up,completed
+A0014,2026-11-02,12:40,45,Dr. Barros (fictional),follow-up,completed
+A0015,2026-11-02,13:55,45,Dr. Barros (fictional),follow-up,completed
+A0016,2026-11-02,14:40,30,Dr. Barros (fictional),follow-up,no_show
+A0017,2026-11-02,15:40,45,Dr. Barros (fictional),follow-up,rescheduled
+A0018,2026-11-02,16:40,60,Dr. Barros (fictional),follow-up,completed
+A0019,2026-11-02,08:00,45,Therapist Costa (fictional),therapy session,completed
+A0020,2026-11-02,10:30,45,Therapist Costa (fictional),therapy session,completed
+A0021,2026-11-02,11:45,45,Therapist Costa (fictional),therapy session,no_show
+A0022,2026-11-02,13:00,60,Therapist Costa (fictional),therapy session,completed
+A0023,2026-11-02,14:30,30,Therapist Costa (fictional),therapy session,completed
+A0024,2026-11-02,15:00,50,Therapist Costa (fictional),therapy session,completed
+A0025,2026-11-02,16:05,60,Therapist Costa (fictional),therapy session,completed
+A0026,2026-11-03,09:00,45,Dr. Almeida (fictional),consultation,completed
+A0027,2026-11-03,11:30,45,Dr. Almeida (fictional),consultation,completed
+A0028,2026-11-03,12:25,30,Dr. Almeida (fictional),consultation,completed
+A0029,2026-11-03,13:25,50,Dr. Almeida (fictional),consultation,no_show
+A0030,2026-11-03,14:30,45,Dr. Almeida (fictional),consultation,no_show
+A0031,2026-11-03,15:15,60,Dr. Almeida (fictional),consultation,no_show
+A0032,2026-11-03,16:25,60,Dr. Almeida (fictional),consultation,rescheduled
+A0033,2026-11-03,08:00,60,Dr. Barros (fictional),follow-up,cancelled
+A0034,2026-11-03,09:10,60,Dr. Barros (fictional),follow-up,cancelled
+A0035,2026-11-03,10:25,60,Dr. Barros (fictional),follow-up,completed
+A0036,2026-11-03,11:35,30,Dr. Barros (fictional),follow-up,completed
+A0037,2026-11-03,12:15,30,Dr. Barros (fictional),follow-up,completed
+A0038,2026-11-03,12:45,30,Dr. Barros (fictional),follow-up,no_show
+A0039,2026-11-03,13:15,50,Dr. Barros (fictional),follow-up,completed
+A0040,2026-11-03,14:15,60,Dr. Barros (fictional),follow-up,completed
+A0041,2026-11-03,16:15,60,Dr. Barros (fictional),follow-up,completed
+A0042,2026-11-03,08:00,30,Therapist Costa (fictional),therapy session,completed
+A0043,2026-11-03,08:30,50,Therapist Costa (fictional),therapy session,no_show
+A0044,2026-11-03,09:20,45,Therapist Costa (fictional),therapy session,completed
+A0045,2026-11-03,10:15,50,Therapist Costa (fictional),therapy session,completed
+A0046,2026-11-03,11:05,30,Therapist Costa (fictional),therapy session,completed
+A0047,2026-11-03,12:05,60,Therapist Costa (fictional),therapy session,completed
+A0048,2026-11-03,14:05,60,Therapist Costa (fictional),therapy session,completed
+A0049,2026-11-03,15:35,60,Therapist Costa (fictional),therapy session,completed
+A0050,2026-11-03,16:50,30,Therapist Costa (fictional),therapy session,completed
+A0051,2026-11-04,08:30,60,Dr. Almeida (fictional),consultation,completed
+A0052,2026-11-04,09:40,30,Dr. Almeida (fictional),consultation,no_show
+A0053,2026-11-04,10:10,45,Dr. Almeida (fictional),consultation,completed
+A0054,2026-11-04,11:05,30,Dr. Almeida (fictional),consultation,completed
+A0055,2026-11-04,12:05,50,Dr. Almeida (fictional),consultation,rescheduled
+A0056,2026-11-04,13:05,50,Dr. Almeida (fictional),consultation,completed
+A0057,2026-11-04,14:25,50,Dr. Almeida (fictional),consultation,completed
+A0058,2026-11-04,15:15,30,Dr. Almeida (fictional),consultation,completed
+A0059,2026-11-04,15:55,45,Dr. Almeida (fictional),consultation,rescheduled
+A0060,2026-11-04,08:00,60,Dr. Barros (fictional),follow-up,no_show
+A0061,2026-11-04,09:15,30,Dr. Barros (fictional),follow-up,completed
+A0062,2026-11-04,11:00,30,Dr. Barros (fictional),follow-up,completed
+A0063,2026-11-04,11:40,45,Dr. Barros (fictional),follow-up,completed
+A0064,2026-11-04,12:35,50,Dr. Barros (fictional),follow-up,completed
+A0065,2026-11-04,14:10,60,Dr. Barros (fictional),follow-up,no_show
+A0066,2026-11-04,15:10,45,Dr. Barros (fictional),follow-up,completed
+A0067,2026-11-04,16:10,60,Dr. Barros (fictional),follow-up,completed
+A0068,2026-11-04,08:00,30,Therapist Costa (fictional),therapy session,completed
+A0069,2026-11-04,08:40,50,Therapist Costa (fictional),therapy session,completed
+A0070,2026-11-04,09:40,30,Therapist Costa (fictional),therapy session,completed
+A0071,2026-11-04,10:40,30,Therapist Costa (fictional),therapy session,completed
+A0072,2026-11-04,12:40,45,Therapist Costa (fictional),therapy session,no_show
+A0073,2026-11-04,14:05,50,Therapist Costa (fictional),therapy session,no_show
+A0074,2026-11-05,08:00,30,Dr. Almeida (fictional),consultation,completed
+A0075,2026-11-05,09:00,60,Dr. Almeida (fictional),consultation,completed
+A0076,2026-11-05,10:10,45,Dr. Almeida (fictional),consultation,completed
+A0077,2026-11-05,11:55,60,Dr. Almeida (fictional),consultation,completed
+A0078,2026-11-05,14:25,50,Dr. Almeida (fictional),consultation,completed
+A0079,2026-11-05,15:45,50,Dr. Almeida (fictional),consultation,completed
+A0080,2026-11-05,16:35,45,Dr. Almeida (fictional),consultation,completed
+A0081,2026-11-05,08:00,45,Dr. Barros (fictional),follow-up,completed
+A0082,2026-11-05,09:30,30,Dr. Barros (fictional),follow-up,completed
+A0083,2026-11-05,10:15,60,Dr. Barros (fictional),follow-up,completed
+A0084,2026-11-05,11:30,45,Dr. Barros (fictional),follow-up,completed
+A0085,2026-11-05,12:45,45,Dr. Barros (fictional),follow-up,completed
+A0086,2026-11-05,13:45,30,Dr. Barros (fictional),follow-up,completed
+A0087,2026-11-05,14:25,50,Dr. Barros (fictional),follow-up,completed
+A0088,2026-11-05,15:45,60,Dr. Barros (fictional),follow-up,no_show
+A0089,2026-11-05,16:55,50,Dr. Barros (fictional),follow-up,completed
+A0090,2026-11-05,08:00,45,Therapist Costa (fictional),therapy session,completed
+A0091,2026-11-05,09:25,45,Therapist Costa (fictional),therapy session,cancelled
+A0092,2026-11-05,10:10,45,Therapist Costa (fictional),therapy session,completed
+A0093,2026-11-05,11:25,45,Therapist Costa (fictional),therapy session,completed
+A0094,2026-11-05,13:10,60,Therapist Costa (fictional),therapy session,completed
+A0095,2026-11-05,14:50,60,Therapist Costa (fictional),therapy session,completed
+A0096,2026-11-05,16:50,60,Therapist Costa (fictional),therapy session,no_show
+A0097,2026-11-06,09:45,45,Dr. Almeida (fictional),consultation,no_show
+A0098,2026-11-06,11:45,45,Dr. Almeida (fictional),consultation,completed
+A0099,2026-11-06,12:30,45,Dr. Almeida (fictional),consultation,completed
+A0100,2026-11-06,14:00,45,Dr. Almeida (fictional),consultation,completed
+A0101,2026-11-06,14:55,30,Dr. Almeida (fictional),consultation,completed
+A0102,2026-11-06,15:40,60,Dr. Almeida (fictional),consultation,completed
+A0103,2026-11-06,08:00,30,Dr. Barros (fictional),follow-up,no_show
+A0104,2026-11-06,09:00,50,Dr. Barros (fictional),follow-up,completed
+A0105,2026-11-06,11:05,45,Dr. Barros (fictional),follow-up,completed
+A0106,2026-11-06,12:05,30,Dr. Barros (fictional),follow-up,completed
+A0107,2026-11-06,14:50,60,Dr. Barros (fictional),follow-up,completed
+A0108,2026-11-06,15:50,60,Dr. Barros (fictional),follow-up,completed
+A0109,2026-11-06,08:00,50,Therapist Costa (fictional),therapy session,completed
+A0110,2026-11-06,09:00,50,Therapist Costa (fictional),therapy session,completed
+A0111,2026-11-06,10:20,60,Therapist Costa (fictional),therapy session,completed
+A0112,2026-11-06,11:20,30,Therapist Costa (fictional),therapy session,cancelled
+A0113,2026-11-06,12:05,30,Therapist Costa (fictional),therapy session,no_show
+A0114,2026-11-06,13:05,30,Therapist Costa (fictional),therapy session,completed
+A0115,2026-11-06,13:45,30,Therapist Costa (fictional),therapy session,completed
+A0116,2026-11-06,14:25,50,Therapist Costa (fictional),therapy session,completed
+A0117,2026-11-06,15:25,30,Therapist Costa (fictional),therapy session,completed
+A0118,2026-11-06,16:35,50,Therapist Costa (fictional),therapy session,completed
+A0119,2026-11-09,08:00,45,Dr. Almeida (fictional),consultation,completed
+A0120,2026-11-09,08:55,50,Dr. Almeida (fictional),consultation,no_show
+A0121,2026-11-09,11:30,50,Dr. Almeida (fictional),consultation,completed
+A0122,2026-11-09,12:35,60,Dr. Almeida (fictional),consultation,no_show
+A0123,2026-11-09,13:35,50,Dr. Almeida (fictional),consultation,completed
+A0124,2026-11-09,14:55,60,Dr. Almeida (fictional),consultation,completed
+A0125,2026-11-09,16:10,60,Dr. Almeida (fictional),consultation,completed
+A0126,2026-11-09,08:00,45,Dr. Barros (fictional),follow-up,no_show
+A0127,2026-11-09,08:45,60,Dr. Barros (fictional),follow-up,completed
+A0128,2026-11-09,10:15,60,Dr. Barros (fictional),follow-up,completed
+A0129,2026-11-09,12:15,50,Dr. Barros (fictional),follow-up,no_show
+A0130,2026-11-09,13:20,50,Dr. Barros (fictional),follow-up,completed
+A0131,2026-11-09,14:20,60,Dr. Barros (fictional),follow-up,completed
+A0132,2026-11-09,15:30,60,Dr. Barros (fictional),follow-up,completed
+A0133,2026-11-09,16:30,45,Dr. Barros (fictional),follow-up,completed
+A0134,2026-11-09,08:00,50,Therapist Costa (fictional),therapy session,completed
+A0135,2026-11-09,09:05,50,Therapist Costa (fictional),therapy session,completed
+A0136,2026-11-09,10:25,50,Therapist Costa (fictional),therapy session,completed
+A0137,2026-11-09,11:25,45,Therapist Costa (fictional),therapy session,completed
+A0138,2026-11-09,12:40,50,Therapist Costa (fictional),therapy session,cancelled
+A0139,2026-11-09,13:40,50,Therapist Costa (fictional),therapy session,completed
+A0140,2026-11-09,14:30,45,Therapist Costa (fictional),therapy session,completed
+A0141,2026-11-09,15:15,45,Therapist Costa (fictional),therapy session,completed
+A0142,2026-11-09,16:30,30,Therapist Costa (fictional),therapy session,completed
+A0143,2026-11-10,08:00,50,Dr. Almeida (fictional),consultation,completed
+A0144,2026-11-10,08:50,60,Dr. Almeida (fictional),consultation,completed
+A0145,2026-11-10,09:50,30,Dr. Almeida (fictional),consultation,completed
+A0146,2026-11-10,10:20,50,Dr. Almeida (fictional),consultation,completed
+A0147,2026-11-10,11:20,60,Dr. Almeida (fictional),consultation,completed
+A0148,2026-11-10,13:15,60,Dr. Almeida (fictional),consultation,completed
+A0149,2026-11-10,14:45,30,Dr. Almeida (fictional),consultation,completed
+A0150,2026-11-10,15:45,50,Dr. Almeida (fictional),consultation,completed
+A0151,2026-11-10,16:45,30,Dr. Almeida (fictional),consultation,completed
+A0152,2026-11-10,08:00,60,Dr. Barros (fictional),follow-up,completed
+A0153,2026-11-10,09:10,50,Dr. Barros (fictional),follow-up,completed
+A0154,2026-11-10,10:30,45,Dr. Barros (fictional),follow-up,rescheduled
+A0155,2026-11-10,11:25,45,Dr. Barros (fictional),follow-up,completed
+A0156,2026-11-10,12:55,50,Dr. Barros (fictional),follow-up,completed
+A0157,2026-11-10,14:00,60,Dr. Barros (fictional),follow-up,completed
+A0158,2026-11-10,16:30,60,Dr. Barros (fictional),follow-up,completed
+A0159,2026-11-10,09:00,50,Therapist Costa (fictional),therapy session,completed
+A0160,2026-11-10,11:00,30,Therapist Costa (fictional),therapy session,cancelled
+A0161,2026-11-10,11:45,45,Therapist Costa (fictional),therapy session,completed
+A0162,2026-11-10,14:15,60,Therapist Costa (fictional),therapy session,cancelled
+A0163,2026-11-10,15:45,50,Therapist Costa (fictional),therapy session,completed
+A0164,2026-11-11,08:00,60,Dr. Almeida (fictional),consultation,completed
+A0165,2026-11-11,10:30,30,Dr. Almeida (fictional),consultation,completed
+A0166,2026-11-11,11:15,60,Dr. Almeida (fictional),consultation,no_show
+A0167,2026-11-11,12:15,60,Dr. Almeida (fictional),consultation,completed
+A0168,2026-11-11,13:25,60,Dr. Almeida (fictional),consultation,completed
+A0169,2026-11-11,14:25,45,Dr. Almeida (fictional),consultation,rescheduled
+A0170,2026-11-11,16:25,45,Dr. Almeida (fictional),consultation,completed
+A0171,2026-11-11,08:00,60,Dr. Barros (fictional),follow-up,completed
+A0172,2026-11-11,09:00,30,Dr. Barros (fictional),follow-up,completed
+A0173,2026-11-11,09:40,50,Dr. Barros (fictional),follow-up,completed
+A0174,2026-11-11,10:45,60,Dr. Barros (fictional),follow-up,cancelled
+A0175,2026-11-11,11:55,45,Dr. Barros (fictional),follow-up,completed
+A0176,2026-11-11,14:20,50,Dr. Barros (fictional),follow-up,no_show
+A0177,2026-11-11,16:25,60,Dr. Barros (fictional),follow-up,no_show
+A0178,2026-11-11,08:00,50,Therapist Costa (fictional),therapy session,completed
+A0179,2026-11-11,09:20,50,Therapist Costa (fictional),therapy session,no_show
+A0180,2026-11-11,10:20,45,Therapist Costa (fictional),therapy session,no_show
+A0181,2026-11-11,11:35,60,Therapist Costa (fictional),therapy session,completed
+A0182,2026-11-11,13:05,45,Therapist Costa (fictional),therapy session,completed
+A0183,2026-11-11,13:50,50,Therapist Costa (fictional),therapy session,no_show
+A0184,2026-11-11,15:10,60,Therapist Costa (fictional),therapy session,completed
+A0185,2026-11-11,16:20,45,Therapist Costa (fictional),therapy session,completed
+A0186,2026-11-12,08:00,60,Dr. Almeida (fictional),consultation,completed
+A0187,2026-11-12,10:15,50,Dr. Almeida (fictional),consultation,completed
+A0188,2026-11-12,12:05,45,Dr. Almeida (fictional),consultation,completed
+A0189,2026-11-12,14:05,30,Dr. Almeida (fictional),consultation,completed
+A0190,2026-11-12,14:35,50,Dr. Almeida (fictional),consultation,rescheduled
+A0191,2026-11-12,15:25,30,Dr. Almeida (fictional),consultation,completed
+A0192,2026-11-12,16:10,45,Dr. Almeida (fictional),consultation,completed
+A0193,2026-11-12,08:00,30,Dr. Barros (fictional),follow-up,completed
+A0194,2026-11-12,09:00,45,Dr. Barros (fictional),follow-up,completed
+A0195,2026-11-12,09:55,50,Dr. Barros (fictional),follow-up,completed
+A0196,2026-11-12,12:30,30,Dr. Barros (fictional),follow-up,completed
+A0197,2026-11-12,14:00,60,Dr. Barros (fictional),follow-up,completed
+A0198,2026-11-12,16:45,60,Dr. Barros (fictional),follow-up,completed
+A0199,2026-11-12,08:45,60,Therapist Costa (fictional),therapy session,completed
+A0200,2026-11-12,10:45,50,Therapist Costa (fictional),therapy session,completed
+A0201,2026-11-12,11:45,50,Therapist Costa (fictional),therapy session,completed
+A0202,2026-11-12,12:45,45,Therapist Costa (fictional),therapy session,completed
+A0203,2026-11-12,13:30,60,Therapist Costa (fictional),therapy session,completed
+A0204,2026-11-12,16:30,50,Therapist Costa (fictional),therapy session,completed
+A0205,2026-11-13,13:45,60,Dr. Almeida (fictional),consultation,cancelled
+A0206,2026-11-13,15:00,60,Dr. Almeida (fictional),consultation,completed
+A0207,2026-11-13,16:00,50,Dr. Almeida (fictional),consultation,completed
+A0208,2026-11-13,08:00,45,Dr. Barros (fictional),follow-up,completed
+A0209,2026-11-13,09:30,60,Dr. Barros (fictional),follow-up,rescheduled
+A0210,2026-11-13,10:45,30,Dr. Barros (fictional),follow-up,completed
+A0211,2026-11-13,11:15,60,Dr. Barros (fictional),follow-up,completed
+A0212,2026-11-13,12:55,50,Dr. Barros (fictional),follow-up,completed
+A0213,2026-11-13,14:15,45,Dr. Barros (fictional),follow-up,rescheduled
+A0214,2026-11-13,16:00,50,Dr. Barros (fictional),follow-up,completed
+A0215,2026-11-13,08:00,60,Therapist Costa (fictional),therapy session,rescheduled
+A0216,2026-11-13,09:15,50,Therapist Costa (fictional),therapy session,completed
+A0217,2026-11-13,10:20,50,Therapist Costa (fictional),therapy session,completed
+A0218,2026-11-13,11:55,45,Therapist Costa (fictional),therapy session,completed
+A0219,2026-11-13,12:40,50,Therapist Costa (fictional),therapy session,completed
+A0220,2026-11-13,14:10,45,Therapist Costa (fictional),therapy session,completed
+A0221,2026-11-13,15:05,45,Therapist Costa (fictional),therapy session,no_show
+A0222,2026-11-13,15:50,45,Therapist Costa (fictional),therapy session,cancelled
+A0223,2026-11-16,08:00,30,Dr. Almeida (fictional),consultation,completed
+A0224,2026-11-16,09:15,30,Dr. Almeida (fictional),consultation,completed
+A0225,2026-11-16,09:45,60,Dr. Almeida (fictional),consultation,completed
+A0226,2026-11-16,10:45,50,Dr. Almeida (fictional),consultation,completed
+A0227,2026-11-16,11:35,45,Dr. Almeida (fictional),consultation,rescheduled
+A0228,2026-11-16,13:20,60,Dr. Almeida (fictional),consultation,completed
+A0229,2026-11-16,14:20,60,Dr. Almeida (fictional),consultation,no_show
+A0230,2026-11-16,15:50,60,Dr. Almeida (fictional),consultation,completed
+A0231,2026-11-16,08:00,30,Dr. Barros (fictional),follow-up,completed
+A0232,2026-11-16,08:40,50,Dr. Barros (fictional),follow-up,completed
+A0233,2026-11-16,09:45,50,Dr. Barros (fictional),follow-up,completed
+A0234,2026-11-16,11:05,30,Dr. Barros (fictional),follow-up,no_show
+A0235,2026-11-16,11:45,45,Dr. Barros (fictional),follow-up,completed
+A0236,2026-11-16,13:00,30,Dr. Barros (fictional),follow-up,completed
+A0237,2026-11-16,13:45,50,Dr. Barros (fictional),follow-up,rescheduled
+A0238,2026-11-16,15:05,30,Dr. Barros (fictional),follow-up,completed
+A0239,2026-11-16,08:00,50,Therapist Costa (fictional),therapy session,completed
+A0240,2026-11-16,09:20,60,Therapist Costa (fictional),therapy session,no_show
+A0241,2026-11-16,11:20,30,Therapist Costa (fictional),therapy session,completed
+A0242,2026-11-16,12:00,60,Therapist Costa (fictional),therapy session,completed
+A0243,2026-11-16,13:00,50,Therapist Costa (fictional),therapy session,completed
+A0244,2026-11-16,14:05,60,Therapist Costa (fictional),therapy session,no_show
+A0245,2026-11-16,15:05,50,Therapist Costa (fictional),therapy session,completed
+A0246,2026-11-16,16:10,50,Therapist Costa (fictional),therapy session,rescheduled
+A0247,2026-11-17,08:00,45,Dr. Almeida (fictional),consultation,completed
+A0248,2026-11-17,09:15,30,Dr. Almeida (fictional),consultation,completed
+A0249,2026-11-17,09:55,60,Dr. Almeida (fictional),consultation,completed
+A0250,2026-11-17,11:10,50,Dr. Almeida (fictional),consultation,completed
+A0251,2026-11-17,12:30,30,Dr. Almeida (fictional),consultation,completed
+A0252,2026-11-17,13:15,60,Dr. Almeida (fictional),consultation,completed
+A0253,2026-11-17,14:45,45,Dr. Almeida (fictional),consultation,completed
+A0254,2026-11-17,15:30,30,Dr. Almeida (fictional),consultation,completed
+A0255,2026-11-17,16:30,50,Dr. Almeida (fictional),consultation,completed
+A0256,2026-11-17,08:30,50,Dr. Barros (fictional),follow-up,rescheduled
+A0257,2026-11-17,10:15,30,Dr. Barros (fictional),follow-up,completed
+A0258,2026-11-17,11:15,60,Dr. Barros (fictional),follow-up,completed
+A0259,2026-11-17,12:25,50,Dr. Barros (fictional),follow-up,completed
+A0260,2026-11-17,13:15,60,Dr. Barros (fictional),follow-up,rescheduled
+A0261,2026-11-17,14:30,60,Dr. Barros (fictional),follow-up,completed
+A0262,2026-11-17,16:00,60,Dr. Barros (fictional),follow-up,completed
+A0263,2026-11-17,08:00,60,Therapist Costa (fictional),therapy session,no_show
+A0264,2026-11-17,09:15,30,Therapist Costa (fictional),therapy session,completed
+A0265,2026-11-17,10:15,60,Therapist Costa (fictional),therapy session,no_show
+A0266,2026-11-17,11:30,45,Therapist Costa (fictional),therapy session,completed
+A0267,2026-11-17,12:15,45,Therapist Costa (fictional),therapy session,rescheduled
+A0268,2026-11-17,13:15,45,Therapist Costa (fictional),therapy session,completed
+A0269,2026-11-17,14:10,45,Therapist Costa (fictional),therapy session,completed
+A0270,2026-11-17,14:55,60,Therapist Costa (fictional),therapy session,completed
+A0271,2026-11-17,16:25,50,Therapist Costa (fictional),therapy session,no_show
+A0272,2026-11-18,08:00,30,Dr. Almeida (fictional),consultation,completed
+A0273,2026-11-18,09:45,30,Dr. Almeida (fictional),consultation,completed
+A0274,2026-11-18,10:45,50,Dr. Almeida (fictional),consultation,no_show
+A0275,2026-11-18,11:35,30,Dr. Almeida (fictional),consultation,completed
+A0276,2026-11-18,12:35,30,Dr. Almeida (fictional),consultation,completed
+A0277,2026-11-18,13:15,60,Dr. Almeida (fictional),consultation,completed
+A0278,2026-11-18,14:15,50,Dr. Almeida (fictional),consultation,cancelled
+A0279,2026-11-18,15:05,45,Dr. Almeida (fictional),consultation,completed
+A0280,2026-11-18,08:00,45,Dr. Barros (fictional),follow-up,completed
+A0281,2026-11-18,09:00,50,Dr. Barros (fictional),follow-up,completed
+A0282,2026-11-18,10:50,50,Dr. Barros (fictional),follow-up,completed
+A0283,2026-11-18,12:10,45,Dr. Barros (fictional),follow-up,completed
+A0284,2026-11-18,14:50,45,Dr. Barros (fictional),follow-up,completed
+A0285,2026-11-18,15:35,60,Dr. Barros (fictional),follow-up,completed
+A0286,2026-11-18,08:00,30,Therapist Costa (fictional),therapy session,completed
+A0287,2026-11-18,09:00,30,Therapist Costa (fictional),therapy session,completed
+A0288,2026-11-18,11:10,45,Therapist Costa (fictional),therapy session,completed
+A0289,2026-11-18,12:40,30,Therapist Costa (fictional),therapy session,completed
+A0290,2026-11-18,13:20,45,Therapist Costa (fictional),therapy session,completed
+A0291,2026-11-18,14:45,45,Therapist Costa (fictional),therapy session,cancelled
+A0292,2026-11-18,16:30,45,Therapist Costa (fictional),therapy session,completed
+A0293,2026-11-19,08:30,60,Dr. Almeida (fictional),consultation,completed
+A0294,2026-11-19,10:45,45,Dr. Almeida (fictional),consultation,no_show
+A0295,2026-11-19,12:10,50,Dr. Almeida (fictional),consultation,completed
+A0296,2026-11-19,13:00,30,Dr. Almeida (fictional),consultation,completed
+A0297,2026-11-19,13:40,45,Dr. Almeida (fictional),consultation,no_show
+A0298,2026-11-19,16:25,50,Dr. Almeida (fictional),consultation,completed
+A0299,2026-11-19,08:00,30,Dr. Barros (fictional),follow-up,completed
+A0300,2026-11-19,09:30,45,Dr. Barros (fictional),follow-up,completed
+A0301,2026-11-19,11:15,45,Dr. Barros (fictional),follow-up,completed
+A0302,2026-11-19,12:30,30,Dr. Barros (fictional),follow-up,rescheduled
+A0303,2026-11-19,13:00,45,Dr. Barros (fictional),follow-up,completed
+A0304,2026-11-19,14:15,50,Dr. Barros (fictional),follow-up,completed
+A0305,2026-11-19,15:05,60,Dr. Barros (fictional),follow-up,completed
+A0306,2026-11-19,16:35,60,Dr. Barros (fictional),follow-up,completed
+A0307,2026-11-19,08:00,45,Therapist Costa (fictional),therapy session,completed
+A0308,2026-11-19,09:00,50,Therapist Costa (fictional),therapy session,completed
+A0309,2026-11-19,10:20,30,Therapist Costa (fictional),therapy session,completed
+A0310,2026-11-19,11:05,30,Therapist Costa (fictional),therapy session,completed
+A0311,2026-11-19,12:05,60,Therapist Costa (fictional),therapy session,cancelled
+A0312,2026-11-19,14:50,30,Therapist Costa (fictional),therapy session,completed
+A0313,2026-11-19,15:35,50,Therapist Costa (fictional),therapy session,completed
+A0314,2026-11-20,08:00,60,Dr. Almeida (fictional),consultation,completed
+A0315,2026-11-20,09:10,60,Dr. Almeida (fictional),consultation,completed
+A0316,2026-11-20,10:20,45,Dr. Almeida (fictional),consultation,rescheduled
+A0317,2026-11-20,12:20,60,Dr. Almeida (fictional),consultation,completed
+A0318,2026-11-20,13:30,30,Dr. Almeida (fictional),consultation,no_show
+A0319,2026-11-20,14:15,50,Dr. Almeida (fictional),consultation,completed
+A0320,2026-11-20,16:20,45,Dr. Almeida (fictional),consultation,completed
+A0321,2026-11-20,08:00,50,Dr. Barros (fictional),follow-up,no_show
+A0322,2026-11-20,09:20,45,Dr. Barros (fictional),follow-up,completed
+A0323,2026-11-20,10:20,50,Dr. Barros (fictional),follow-up,completed
+A0324,2026-11-20,11:25,60,Dr. Barros (fictional),follow-up,completed
+A0325,2026-11-20,12:55,30,Dr. Barros (fictional),follow-up,completed
+A0326,2026-11-20,13:40,60,Dr. Barros (fictional),follow-up,completed
+A0327,2026-11-20,14:40,60,Dr. Barros (fictional),follow-up,completed
+A0328,2026-11-20,08:30,45,Therapist Costa (fictional),therapy session,completed
+A0329,2026-11-20,09:30,30,Therapist Costa (fictional),therapy session,completed
+A0330,2026-11-20,11:15,30,Therapist Costa (fictional),therapy session,completed
+A0331,2026-11-20,12:00,50,Therapist Costa (fictional),therapy session,completed
+A0332,2026-11-20,12:50,45,Therapist Costa (fictional),therapy session,completed
+A0333,2026-11-20,14:35,50,Therapist Costa (fictional),therapy session,completed
+A0334,2026-11-20,16:20,60,Therapist Costa (fictional),therapy session,completed
+A0335,2026-11-23,08:45,60,Dr. Almeida (fictional),consultation,cancelled
+A0336,2026-11-23,10:00,30,Dr. Almeida (fictional),consultation,completed
+A0337,2026-11-23,11:15,45,Dr. Almeida (fictional),consultation,no_show
+A0338,2026-11-23,12:10,45,Dr. Almeida (fictional),consultation,no_show
+A0339,2026-11-23,13:35,50,Dr. Almeida (fictional),consultation,completed
+A0340,2026-11-23,14:35,30,Dr. Almeida (fictional),consultation,completed
+A0341,2026-11-23,16:35,60,Dr. Almeida (fictional),consultation,completed
+A0342,2026-11-23,08:00,50,Dr. Barros (fictional),follow-up,completed
+A0343,2026-11-23,09:20,50,Dr. Barros (fictional),follow-up,completed
+A0344,2026-11-23,10:50,30,Dr. Barros (fictional),follow-up,no_show
+A0345,2026-11-23,11:30,45,Dr. Barros (fictional),follow-up,completed
+A0346,2026-11-23,12:25,50,Dr. Barros (fictional),follow-up,no_show
+A0347,2026-11-23,13:30,50,Dr. Barros (fictional),follow-up,completed
+A0348,2026-11-23,14:35,30,Dr. Barros (fictional),follow-up,completed
+A0349,2026-11-23,15:15,45,Dr. Barros (fictional),follow-up,completed
+A0350,2026-11-23,08:00,30,Therapist Costa (fictional),therapy session,completed
+A0351,2026-11-23,08:45,60,Therapist Costa (fictional),therapy session,completed
+A0352,2026-11-23,09:45,50,Therapist Costa (fictional),therapy session,completed
+A0353,2026-11-23,10:50,60,Therapist Costa (fictional),therapy session,completed
+A0354,2026-11-23,11:50,45,Therapist Costa (fictional),therapy session,completed
+A0355,2026-11-23,13:05,50,Therapist Costa (fictional),therapy session,completed
+A0356,2026-11-24,08:00,50,Dr. Almeida (fictional),consultation,completed
+A0357,2026-11-24,08:50,45,Dr. Almeida (fictional),consultation,completed
+A0358,2026-11-24,09:35,60,Dr. Almeida (fictional),consultation,no_show
+A0359,2026-11-24,11:05,45,Dr. Almeida (fictional),consultation,no_show
+A0360,2026-11-24,12:05,45,Dr. Almeida (fictional),consultation,completed
+A0361,2026-11-24,13:20,50,Dr. Almeida (fictional),consultation,completed
+A0362,2026-11-24,15:10,45,Dr. Almeida (fictional),consultation,completed
+A0363,2026-11-24,16:10,50,Dr. Almeida (fictional),consultation,completed
+A0364,2026-11-24,08:00,30,Dr. Barros (fictional),follow-up,no_show
+A0365,2026-11-24,09:00,50,Dr. Barros (fictional),follow-up,completed
+A0366,2026-11-24,10:20,60,Dr. Barros (fictional),follow-up,completed
+A0367,2026-11-24,11:30,50,Dr. Barros (fictional),follow-up,completed
+A0368,2026-11-24,14:35,30,Dr. Barros (fictional),follow-up,completed
+A0369,2026-11-24,15:05,50,Dr. Barros (fictional),follow-up,completed
+A0370,2026-11-24,16:40,60,Dr. Barros (fictional),follow-up,completed
+A0371,2026-11-24,08:00,50,Therapist Costa (fictional),therapy session,no_show
+A0372,2026-11-24,09:20,45,Therapist Costa (fictional),therapy session,completed
+A0373,2026-11-24,10:20,50,Therapist Costa (fictional),therapy session,completed
+A0374,2026-11-24,11:40,50,Therapist Costa (fictional),therapy session,completed
+A0375,2026-11-24,12:30,30,Therapist Costa (fictional),therapy session,cancelled
+A0376,2026-11-24,15:15,60,Therapist Costa (fictional),therapy session,completed
+A0377,2026-11-25,08:00,60,Dr. Almeida (fictional),consultation,completed
+A0378,2026-11-25,09:10,30,Dr. Almeida (fictional),consultation,completed
+A0379,2026-11-25,10:10,45,Dr. Almeida (fictional),consultation,completed
+A0380,2026-11-25,11:05,60,Dr. Almeida (fictional),consultation,no_show
+A0381,2026-11-25,12:05,45,Dr. Almeida (fictional),consultation,completed
+A0382,2026-11-25,13:20,50,Dr. Almeida (fictional),consultation,rescheduled
+A0383,2026-11-25,15:25,50,Dr. Almeida (fictional),consultation,completed
+A0384,2026-11-25,08:00,45,Dr. Barros (fictional),follow-up,rescheduled
+A0385,2026-11-25,10:00,60,Dr. Barros (fictional),follow-up,completed
+A0386,2026-11-25,11:15,50,Dr. Barros (fictional),follow-up,completed
+A0387,2026-11-25,13:50,50,Dr. Barros (fictional),follow-up,rescheduled
+A0388,2026-11-25,14:40,60,Dr. Barros (fictional),follow-up,completed
+A0389,2026-11-25,16:10,50,Dr. Barros (fictional),follow-up,rescheduled
+A0390,2026-11-25,08:00,45,Therapist Costa (fictional),therapy session,completed
+A0391,2026-11-25,08:55,30,Therapist Costa (fictional),therapy session,completed
+A0392,2026-11-25,09:40,30,Therapist Costa (fictional),therapy session,completed
+A0393,2026-11-25,10:20,45,Therapist Costa (fictional),therapy session,completed
+A0394,2026-11-25,11:35,45,Therapist Costa (fictional),therapy session,completed
+A0395,2026-11-25,12:35,30,Therapist Costa (fictional),therapy session,rescheduled
+A0396,2026-11-25,13:05,45,Therapist Costa (fictional),therapy session,completed
+A0397,2026-11-25,14:20,45,Therapist Costa (fictional),therapy session,rescheduled
+A0398,2026-11-26,08:30,30,Dr. Almeida (fictional),consultation,rescheduled
+A0399,2026-11-26,09:15,60,Dr. Almeida (fictional),consultation,rescheduled
+A0400,2026-11-26,11:10,30,Dr. Almeida (fictional),consultation,completed
+A0401,2026-11-26,12:10,45,Dr. Almeida (fictional),consultation,completed
+A0402,2026-11-26,14:10,45,Dr. Almeida (fictional),consultation,completed
+A0403,2026-11-26,16:25,60,Dr. Almeida (fictional),consultation,completed
+A0404,2026-11-26,08:45,45,Dr. Barros (fictional),follow-up,completed
+A0405,2026-11-26,10:00,50,Dr. Barros (fictional),follow-up,rescheduled
+A0406,2026-11-26,11:05,30,Dr. Barros (fictional),follow-up,completed
+A0407,2026-11-26,11:50,30,Dr. Barros (fictional),follow-up,completed
+A0408,2026-11-26,12:50,60,Dr. Barros (fictional),follow-up,completed
+A0409,2026-11-26,14:05,50,Dr. Barros (fictional),follow-up,completed
+A0410,2026-11-26,15:05,45,Dr. Barros (fictional),follow-up,completed
+A0411,2026-11-26,08:00,60,Therapist Costa (fictional),therapy session,completed
+A0412,2026-11-26,10:40,50,Therapist Costa (fictional),therapy session,completed
+A0413,2026-11-26,11:30,45,Therapist Costa (fictional),therapy session,completed
+A0414,2026-11-26,12:25,60,Therapist Costa (fictional),therapy session,completed
+A0415,2026-11-26,13:35,60,Therapist Costa (fictional),therapy session,completed
+A0416,2026-11-26,15:50,60,Therapist Costa (fictional),therapy session,completed
+A0417,2026-11-26,16:50,50,Therapist Costa (fictional),therapy session,completed
+A0418,2026-11-27,08:00,30,Dr. Almeida (fictional),consultation,completed
+A0419,2026-11-27,08:30,50,Dr. Almeida (fictional),consultation,completed
+A0420,2026-11-27,10:35,60,Dr. Almeida (fictional),consultation,completed
+A0421,2026-11-27,12:45,60,Dr. Almeida (fictional),consultation,completed
+A0422,2026-11-27,14:15,60,Dr. Almeida (fictional),consultation,completed
+A0423,2026-11-27,15:25,50,Dr. Almeida (fictional),consultation,completed
+A0424,2026-11-27,16:45,45,Dr. Almeida (fictional),consultation,no_show
+A0425,2026-11-27,08:45,60,Dr. Barros (fictional),follow-up,completed
+A0426,2026-11-27,09:55,50,Dr. Barros (fictional),follow-up,completed
+A0427,2026-11-27,13:10,30,Dr. Barros (fictional),follow-up,completed
+A0428,2026-11-27,13:40,30,Dr. Barros (fictional),follow-up,completed
+A0429,2026-11-27,14:10,30,Dr. Barros (fictional),follow-up,completed
+A0430,2026-11-27,14:50,30,Dr. Barros (fictional),follow-up,completed
+A0431,2026-11-27,15:35,50,Dr. Barros (fictional),follow-up,completed
+A0432,2026-11-27,16:40,45,Dr. Barros (fictional),follow-up,cancelled
+A0433,2026-11-27,08:00,50,Therapist Costa (fictional),therapy session,completed
+A0434,2026-11-27,09:00,60,Therapist Costa (fictional),therapy session,completed
+A0435,2026-11-27,11:00,50,Therapist Costa (fictional),therapy session,completed
+A0436,2026-11-27,12:20,60,Therapist Costa (fictional),therapy session,completed
+A0437,2026-11-27,13:50,45,Therapist Costa (fictional),therapy session,completed
+A0438,2026-11-27,15:15,60,Therapist Costa (fictional),therapy session,completed
+A0439,2026-11-27,16:25,50,Therapist Costa (fictional),therapy session,completed
+A0440,2026-11-30,08:45,45,Dr. Almeida (fictional),consultation,completed
+A0441,2026-11-30,10:00,30,Dr. Almeida (fictional),consultation,no_show
+A0442,2026-11-30,12:40,45,Dr. Almeida (fictional),consultation,no_show
+A0443,2026-11-30,13:40,30,Dr. Almeida (fictional),consultation,completed
+A0444,2026-11-30,16:35,45,Dr. Almeida (fictional),consultation,completed
+A0445,2026-11-30,08:00,50,Dr. Barros (fictional),follow-up,completed
+A0446,2026-11-30,09:05,50,Dr. Barros (fictional),follow-up,completed
+A0447,2026-11-30,10:25,60,Dr. Barros (fictional),follow-up,completed
+A0448,2026-11-30,12:25,30,Dr. Barros (fictional),follow-up,completed
+A0449,2026-11-30,13:35,60,Dr. Barros (fictional),follow-up,completed
+A0450,2026-11-30,14:45,60,Dr. Barros (fictional),follow-up,completed
+A0451,2026-11-30,15:55,50,Dr. Barros (fictional),follow-up,completed
+A0452,2026-11-30,09:45,50,Therapist Costa (fictional),therapy session,completed
+A0453,2026-11-30,11:05,30,Therapist Costa (fictional),therapy session,completed
+A0454,2026-11-30,12:35,30,Therapist Costa (fictional),therapy session,completed
+A0455,2026-11-30,13:15,45,Therapist Costa (fictional),therapy session,completed
+A0456,2026-11-30,14:30,60,Therapist Costa (fictional),therapy session,completed
+A0457,2026-11-30,15:30,60,Therapist Costa (fictional),therapy session,completed
+A0458,2026-11-30,16:45,50,Therapist Costa (fictional),therapy session,completed
+A0459,2026-12-01,08:30,30,Dr. Almeida (fictional),consultation,completed
+A0460,2026-12-01,09:10,50,Dr. Almeida (fictional),consultation,no_show
+A0461,2026-12-01,10:45,60,Dr. Almeida (fictional),consultation,completed
+A0462,2026-12-01,12:25,30,Dr. Almeida (fictional),consultation,completed
+A0463,2026-12-01,12:55,60,Dr. Almeida (fictional),consultation,completed
+A0464,2026-12-01,14:25,30,Dr. Almeida (fictional),consultation,completed
+A0465,2026-12-01,14:55,60,Dr. Almeida (fictional),consultation,completed
+A0466,2026-12-01,16:10,30,Dr. Almeida (fictional),consultation,rescheduled
+A0467,2026-12-01,16:40,60,Dr. Almeida (fictional),consultation,completed
+A0468,2026-12-01,08:00,50,Dr. Barros (fictional),follow-up,rescheduled
+A0469,2026-12-01,08:50,50,Dr. Barros (fictional),follow-up,completed
+A0470,2026-12-01,09:50,60,Dr. Barros (fictional),follow-up,rescheduled
+A0471,2026-12-01,11:05,45,Dr. Barros (fictional),follow-up,completed
+A0472,2026-12-01,12:20,50,Dr. Barros (fictional),follow-up,completed
+A0473,2026-12-01,16:05,60,Dr. Barros (fictional),follow-up,completed
+A0474,2026-12-01,08:00,60,Therapist Costa (fictional),therapy session,cancelled
+A0475,2026-12-01,09:15,50,Therapist Costa (fictional),therapy session,no_show
+A0476,2026-12-01,10:35,50,Therapist Costa (fictional),therapy session,completed
+A0477,2026-12-01,11:55,60,Therapist Costa (fictional),therapy session,completed
+A0478,2026-12-01,14:10,50,Therapist Costa (fictional),therapy session,completed
+A0479,2026-12-01,15:55,30,Therapist Costa (fictional),therapy session,completed
+A0480,2026-12-01,16:40,50,Therapist Costa (fictional),therapy session,completed
+A0481,2026-12-02,08:00,60,Dr. Almeida (fictional),consultation,completed
+A0482,2026-12-02,09:30,30,Dr. Almeida (fictional),consultation,completed
+A0483,2026-12-02,10:00,50,Dr. Almeida (fictional),consultation,no_show
+A0484,2026-12-02,10:50,60,Dr. Almeida (fictional),consultation,completed
+A0485,2026-12-02,12:00,45,Dr. Almeida (fictional),consultation,completed
+A0486,2026-12-02,12:55,50,Dr. Almeida (fictional),consultation,completed
+A0487,2026-12-02,13:55,60,Dr. Almeida (fictional),consultation,completed
+A0488,2026-12-02,15:10,30,Dr. Almeida (fictional),consultation,completed
+A0489,2026-12-02,16:35,45,Dr. Almeida (fictional),consultation,completed
+A0490,2026-12-02,08:00,60,Dr. Barros (fictional),follow-up,completed
+A0491,2026-12-02,10:15,60,Dr. Barros (fictional),follow-up,no_show
+A0492,2026-12-02,11:25,45,Dr. Barros (fictional),follow-up,completed
+A0493,2026-12-02,13:05,60,Dr. Barros (fictional),follow-up,cancelled
+A0494,2026-12-02,14:15,50,Dr. Barros (fictional),follow-up,no_show
+A0495,2026-12-02,15:35,45,Dr. Barros (fictional),follow-up,completed
+A0496,2026-12-02,16:30,30,Dr. Barros (fictional),follow-up,rescheduled
+A0497,2026-12-02,08:30,50,Therapist Costa (fictional),therapy session,no_show
+A0498,2026-12-02,10:05,45,Therapist Costa (fictional),therapy session,completed
+A0499,2026-12-02,11:00,45,Therapist Costa (fictional),therapy session,completed
+A0500,2026-12-02,12:15,60,Therapist Costa (fictional),therapy session,completed
+A0501,2026-12-02,13:45,50,Therapist Costa (fictional),therapy session,completed
+A0502,2026-12-02,14:35,45,Therapist Costa (fictional),therapy session,completed
+A0503,2026-12-02,15:35,30,Therapist Costa (fictional),therapy session,completed
+A0504,2026-12-03,08:45,30,Dr. Almeida (fictional),consultation,completed
+A0505,2026-12-03,09:25,60,Dr. Almeida (fictional),consultation,completed
+A0506,2026-12-03,10:35,30,Dr. Almeida (fictional),consultation,completed
+A0507,2026-12-03,11:20,30,Dr. Almeida (fictional),consultation,completed
+A0508,2026-12-03,12:00,50,Dr. Almeida (fictional),consultation,completed
+A0509,2026-12-03,13:00,50,Dr. Almeida (fictional),consultation,completed
+A0510,2026-12-03,15:05,50,Dr. Almeida (fictional),consultation,completed
+A0511,2026-12-03,15:55,50,Dr. Almeida (fictional),consultation,completed
+A0512,2026-12-03,08:00,45,Dr. Barros (fictional),follow-up,completed
+A0513,2026-12-03,09:00,60,Dr. Barros (fictional),follow-up,completed
+A0514,2026-12-03,10:30,45,Dr. Barros (fictional),follow-up,completed
+A0515,2026-12-03,11:45,45,Dr. Barros (fictional),follow-up,completed
+A0516,2026-12-03,13:00,45,Dr. Barros (fictional),follow-up,completed
+A0517,2026-12-03,13:45,45,Dr. Barros (fictional),follow-up,completed
+A0518,2026-12-03,14:40,50,Dr. Barros (fictional),follow-up,completed
+A0519,2026-12-03,16:00,50,Dr. Barros (fictional),follow-up,completed
+A0520,2026-12-03,08:00,50,Therapist Costa (fictional),therapy session,completed
+A0521,2026-12-03,09:20,50,Therapist Costa (fictional),therapy session,rescheduled
+A0522,2026-12-03,10:10,50,Therapist Costa (fictional),therapy session,completed
+A0523,2026-12-03,11:15,50,Therapist Costa (fictional),therapy session,completed
+A0524,2026-12-03,12:35,45,Therapist Costa (fictional),therapy session,completed
+A0525,2026-12-03,13:50,45,Therapist Costa (fictional),therapy session,completed
+A0526,2026-12-03,15:05,45,Therapist Costa (fictional),therapy session,completed
+A0527,2026-12-03,16:20,50,Therapist Costa (fictional),therapy session,rescheduled
+A0528,2026-12-04,08:00,60,Dr. Almeida (fictional),consultation,cancelled
+A0529,2026-12-04,09:30,60,Dr. Almeida (fictional),consultation,completed
+A0530,2026-12-04,11:00,30,Dr. Almeida (fictional),consultation,completed
+A0531,2026-12-04,11:40,50,Dr. Almeida (fictional),consultation,completed
+A0532,2026-12-04,12:45,60,Dr. Almeida (fictional),consultation,completed
+A0533,2026-12-04,14:15,30,Dr. Almeida (fictional),consultation,completed
+A0534,2026-12-04,15:45,30,Dr. Almeida (fictional),consultation,completed
+A0535,2026-12-04,16:45,60,Dr. Almeida (fictional),consultation,completed
+A0536,2026-12-04,08:00,30,Dr. Barros (fictional),follow-up,completed
+A0537,2026-12-04,09:15,30,Dr. Barros (fictional),follow-up,completed
+A0538,2026-12-04,09:55,50,Dr. Barros (fictional),follow-up,no_show
+A0539,2026-12-04,11:15,45,Dr. Barros (fictional),follow-up,no_show
+A0540,2026-12-04,13:10,50,Dr. Barros (fictional),follow-up,completed
+A0541,2026-12-04,14:10,50,Dr. Barros (fictional),follow-up,completed
+A0542,2026-12-04,10:30,45,Therapist Costa (fictional),therapy session,completed
+A0543,2026-12-04,12:30,45,Therapist Costa (fictional),therapy session,completed
+A0544,2026-12-04,13:30,60,Therapist Costa (fictional),therapy session,completed
+A0545,2026-12-04,14:30,50,Therapist Costa (fictional),therapy session,completed
+A0546,2026-12-04,15:35,60,Therapist Costa (fictional),therapy session,completed
+A0547,2026-12-07,08:00,60,Dr. Almeida (fictional),consultation,completed
+A0548,2026-12-07,10:15,60,Dr. Almeida (fictional),consultation,no_show
+A0549,2026-12-07,11:45,50,Dr. Almeida (fictional),consultation,completed
+A0550,2026-12-07,12:45,60,Dr. Almeida (fictional),consultation,no_show
+A0551,2026-12-07,13:45,60,Dr. Almeida (fictional),consultation,completed
+A0552,2026-12-07,14:55,30,Dr. Almeida (fictional),consultation,cancelled
+A0553,2026-12-07,15:55,45,Dr. Almeida (fictional),consultation,rescheduled
+A0554,2026-12-07,16:55,50,Dr. Almeida (fictional),consultation,completed
+A0555,2026-12-07,08:00,50,Dr. Barros (fictional),follow-up,completed
+A0556,2026-12-07,09:00,50,Dr. Barros (fictional),follow-up,completed
+A0557,2026-12-07,10:00,30,Dr. Barros (fictional),follow-up,completed
+A0558,2026-12-07,10:30,30,Dr. Barros (fictional),follow-up,completed
+A0559,2026-12-07,11:10,60,Dr. Barros (fictional),follow-up,completed
+A0560,2026-12-07,13:10,60,Dr. Barros (fictional),follow-up,completed
+A0561,2026-12-07,14:40,30,Dr. Barros (fictional),follow-up,completed
+A0562,2026-12-07,15:55,45,Dr. Barros (fictional),follow-up,completed
+A0563,2026-12-07,16:50,30,Dr. Barros (fictional),follow-up,completed
+A0564,2026-12-07,08:00,45,Therapist Costa (fictional),therapy session,completed
+A0565,2026-12-07,09:55,45,Therapist Costa (fictional),therapy session,completed
+A0566,2026-12-07,10:40,30,Therapist Costa (fictional),therapy session,completed
+A0567,2026-12-07,11:40,60,Therapist Costa (fictional),therapy session,completed
+A0568,2026-12-07,12:50,30,Therapist Costa (fictional),therapy session,completed
+A0569,2026-12-07,14:35,50,Therapist Costa (fictional),therapy session,completed
+A0570,2026-12-07,16:20,45,Therapist Costa (fictional),therapy session,completed
+A0571,2026-12-08,08:00,30,Dr. Almeida (fictional),consultation,completed
+A0572,2026-12-08,09:15,60,Dr. Almeida (fictional),consultation,completed
+A0573,2026-12-08,10:55,30,Dr. Almeida (fictional),consultation,completed
+A0574,2026-12-08,11:35,30,Dr. Almeida (fictional),consultation,rescheduled
+A0575,2026-12-08,12:35,60,Dr. Almeida (fictional),consultation,completed
+A0576,2026-12-08,14:05,45,Dr. Almeida (fictional),consultation,completed
+A0577,2026-12-08,15:05,45,Dr. Almeida (fictional),consultation,cancelled
+A0578,2026-12-08,16:00,60,Dr. Almeida (fictional),consultation,completed
+A0579,2026-12-08,08:00,60,Dr. Barros (fictional),follow-up,completed
+A0580,2026-12-08,09:10,30,Dr. Barros (fictional),follow-up,rescheduled
+A0581,2026-12-08,09:40,30,Dr. Barros (fictional),follow-up,completed
+A0582,2026-12-08,10:20,45,Dr. Barros (fictional),follow-up,completed
+A0583,2026-12-08,11:15,50,Dr. Barros (fictional),follow-up,completed
+A0584,2026-12-08,12:20,45,Dr. Barros (fictional),follow-up,completed
+A0585,2026-12-08,14:20,60,Dr. Barros (fictional),follow-up,completed
+A0586,2026-12-08,15:20,30,Dr. Barros (fictional),follow-up,completed
+A0587,2026-12-08,16:05,45,Dr. Barros (fictional),follow-up,completed
+A0588,2026-12-08,09:00,30,Therapist Costa (fictional),therapy session,completed
+A0589,2026-12-08,09:30,30,Therapist Costa (fictional),therapy session,completed
+A0590,2026-12-08,10:30,45,Therapist Costa (fictional),therapy session,completed
+A0591,2026-12-08,11:15,60,Therapist Costa (fictional),therapy session,completed
+A0592,2026-12-08,12:25,50,Therapist Costa (fictional),therapy session,completed
+A0593,2026-12-08,13:15,30,Therapist Costa (fictional),therapy session,completed
+A0594,2026-12-08,13:45,30,Therapist Costa (fictional),therapy session,rescheduled
+A0595,2026-12-08,15:45,60,Therapist Costa (fictional),therapy session,completed
+A0596,2026-12-08,16:55,50,Therapist Costa (fictional),therapy session,completed
+A0597,2026-12-09,08:00,60,Dr. Almeida (fictional),consultation,cancelled
+A0598,2026-12-09,10:40,60,Dr. Almeida (fictional),consultation,completed
+A0599,2026-12-09,11:55,30,Dr. Almeida (fictional),consultation,rescheduled
+A0600,2026-12-09,14:10,45,Dr. Almeida (fictional),consultation,completed
+A0601,2026-12-09,15:05,30,Dr. Almeida (fictional),consultation,cancelled
+A0602,2026-12-09,15:45,30,Dr. Almeida (fictional),consultation,completed
+A0603,2026-12-09,08:00,50,Dr. Barros (fictional),follow-up,completed
+A0604,2026-12-09,08:50,45,Dr. Barros (fictional),follow-up,completed
+A0605,2026-12-09,10:05,30,Dr. Barros (fictional),follow-up,completed
+A0606,2026-12-09,10:45,50,Dr. Barros (fictional),follow-up,no_show
+A0607,2026-12-09,12:05,50,Dr. Barros (fictional),follow-up,completed
+A0608,2026-12-09,13:10,45,Dr. Barros (fictional),follow-up,completed
+A0609,2026-12-09,13:55,45,Dr. Barros (fictional),follow-up,completed
+A0610,2026-12-09,14:55,50,Dr. Barros (fictional),follow-up,cancelled
+A0611,2026-12-09,15:55,60,Dr. Barros (fictional),follow-up,completed
+A0612,2026-12-09,16:55,50,Dr. Barros (fictional),follow-up,no_show
+A0613,2026-12-09,08:00,50,Therapist Costa (fictional),therapy session,completed
+A0614,2026-12-09,09:45,50,Therapist Costa (fictional),therapy session,completed
+A0615,2026-12-09,10:45,60,Therapist Costa (fictional),therapy session,no_show
+A0616,2026-12-09,11:55,30,Therapist Costa (fictional),therapy session,no_show
+A0617,2026-12-09,12:35,30,Therapist Costa (fictional),therapy session,no_show
+A0618,2026-12-09,13:15,60,Therapist Costa (fictional),therapy session,completed
+A0619,2026-12-09,14:15,50,Therapist Costa (fictional),therapy session,rescheduled
+A0620,2026-12-09,15:05,30,Therapist Costa (fictional),therapy session,completed
+A0621,2026-12-10,08:00,60,Dr. Almeida (fictional),consultation,completed
+A0622,2026-12-10,10:15,60,Dr. Almeida (fictional),consultation,completed
+A0623,2026-12-10,11:25,45,Dr. Almeida (fictional),consultation,completed
+A0624,2026-12-10,13:10,45,Dr. Almeida (fictional),consultation,completed
+A0625,2026-12-10,14:25,60,Dr. Almeida (fictional),consultation,completed
+A0626,2026-12-10,15:40,60,Dr. Almeida (fictional),consultation,completed
+A0627,2026-12-10,16:50,30,Dr. Almeida (fictional),consultation,cancelled
+A0628,2026-12-10,08:00,60,Dr. Barros (fictional),follow-up,completed
+A0629,2026-12-10,09:15,45,Dr. Barros (fictional),follow-up,completed
+A0630,2026-12-10,10:10,50,Dr. Barros (fictional),follow-up,completed
+A0631,2026-12-10,11:30,45,Dr. Barros (fictional),follow-up,cancelled
+A0632,2026-12-10,12:15,45,Dr. Barros (fictional),follow-up,completed
+A0633,2026-12-10,13:30,60,Dr. Barros (fictional),follow-up,completed
+A0634,2026-12-10,14:40,50,Dr. Barros (fictional),follow-up,no_show
+A0635,2026-12-10,16:15,50,Dr. Barros (fictional),follow-up,rescheduled
+A0636,2026-12-10,08:00,45,Therapist Costa (fictional),therapy session,no_show
+A0637,2026-12-10,09:15,45,Therapist Costa (fictional),therapy session,completed
+A0638,2026-12-10,10:00,45,Therapist Costa (fictional),therapy session,completed
+A0639,2026-12-10,11:15,45,Therapist Costa (fictional),therapy session,no_show
+A0640,2026-12-10,12:15,50,Therapist Costa (fictional),therapy session,completed
+A0641,2026-12-10,13:15,45,Therapist Costa (fictional),therapy session,completed
+A0642,2026-12-10,15:00,60,Therapist Costa (fictional),therapy session,completed
+A0643,2026-12-10,16:15,45,Therapist Costa (fictional),therapy session,cancelled
+A0644,2026-12-11,08:45,45,Dr. Almeida (fictional),consultation,completed
+A0645,2026-12-11,09:45,45,Dr. Almeida (fictional),consultation,completed
+A0646,2026-12-11,10:45,30,Dr. Almeida (fictional),consultation,rescheduled
+A0647,2026-12-11,12:45,50,Dr. Almeida (fictional),consultation,rescheduled
+A0648,2026-12-11,13:45,30,Dr. Almeida (fictional),consultation,rescheduled
+A0649,2026-12-11,14:25,30,Dr. Almeida (fictional),consultation,completed
+A0650,2026-12-11,15:10,30,Dr. Almeida (fictional),consultation,no_show
+A0651,2026-12-11,15:55,50,Dr. Almeida (fictional),consultation,completed
+A0652,2026-12-11,16:45,30,Dr. Almeida (fictional),consultation,completed
+A0653,2026-12-11,08:00,60,Dr. Barros (fictional),follow-up,cancelled
+A0654,2026-12-11,09:30,60,Dr. Barros (fictional),follow-up,completed
+A0655,2026-12-11,11:00,60,Dr. Barros (fictional),follow-up,no_show
+A0656,2026-12-11,12:10,30,Dr. Barros (fictional),follow-up,no_show
+A0657,2026-12-11,12:40,50,Dr. Barros (fictional),follow-up,completed
+A0658,2026-12-11,13:30,45,Dr. Barros (fictional),follow-up,rescheduled
+A0659,2026-12-11,15:55,60,Dr. Barros (fictional),follow-up,completed
+A0660,2026-12-11,08:30,60,Therapist Costa (fictional),therapy session,completed
+A0661,2026-12-11,09:30,45,Therapist Costa (fictional),therapy session,completed
+A0662,2026-12-11,10:30,50,Therapist Costa (fictional),therapy session,completed
+A0663,2026-12-11,11:20,60,Therapist Costa (fictional),therapy session,completed
+A0664,2026-12-11,12:35,30,Therapist Costa (fictional),therapy session,completed
+A0665,2026-12-11,13:35,30,Therapist Costa (fictional),therapy session,completed
+A0666,2026-12-11,16:35,50,Therapist Costa (fictional),therapy session,completed
