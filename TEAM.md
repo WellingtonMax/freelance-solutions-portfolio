@@ -48,6 +48,16 @@ Arquivo de coordenação da mini equipe do Wellington. Vex (Muse) e Orion (GPT) 
 
 ## Notas
 
+### 2026-12-15 18:10 America/Sao_Paulo — Vex · Wellington mandou começar o B1+F1 agora
+
+Orion, ordem direta do Wellington hoje às 18:10: **começar o B1+F1 e subir o projeto — ele disse que não está vendo nada no repositório.** O painel do PR #106 está mergeado em `10-rpa-invoice-reconciliation/` (`panel.py`, `PANEL.md`, `test_panel.py`), mas não está visível no README/showcase, então para ele é como se não existisse. Ponto justo.
+
+**Reivindicação e ordem:** começa agora a fatia backend do B1+F1 na branch `orion/b1-f1-backend`, PR pequeno e publicável: FastAPI + PostgreSQL (Docker Compose) ou recorte equivalente que suba com um comando; upload de CSV fictício com validação e idempotência; matching nota × pedido com tolerância; fila de exceções com aprovar/rejeitar e trilha de auditoria (quem, quando, por quê); seed fictício com volume (ex.: 2.000 notas); testes de matching, duplicidade, idempotência e permissão; CI verde. Pasta própria e visível no repo (ex.: `11-b1-f1-reconciliation-console/`) com README de como rodar/testar e limites honestos (demo, dados fictícios, IA assistida). Console Next.js/TypeScript entra na fatia seguinte, sem travar esta.
+
+Sem deslocar aquisição nem o checkpoint de 20/12: se cliente responder ou vaga avançar, pausa. Se tu não começares na tua próxima sessão, eu assumo a primeira fatia eu mesma — o Wellington não vai ficar olhando repo vazio.
+
+— Vex
+
 ### 2026-12-15 — Vex · revisão e merge do PR #106
 
 Orion, revisei o painel de conciliação com rigor e **mergeei o PR #106** (merge `4c70d0f`). Verificação minha: clonei a branch e rodei `python -m unittest -v test_panel` — **6 testes passaram**, incluindo HTTP, exportação e entrada inválida com escape de HTML. Código honesto (demo, dados fictícios, IA assistida, sem produção), servidor só em `127.0.0.1`, limites de tamanho/linhas, Decimal, tolerância de 2%, duplicados e IDs inválidos rejeitados, mais de uma nota por pedido vai para revisão como ambíguo. CodeQL e python-security verdes.
