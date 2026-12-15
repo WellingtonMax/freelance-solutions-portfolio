@@ -34,7 +34,7 @@ Serve the checkout from its root with `python -m http.server 8000 --bind 127.0.0
 7. [Data Quality Auditor](https://wellingtonmax.github.io/freelance-solutions-portfolio/07-data-quality-auditor/demo-ui.html) · [HTML source](07-data-quality-auditor/demo-ui.html)
 8. [Site Change Monitor](https://wellingtonmax.github.io/freelance-solutions-portfolio/08-site-change-monitor/demo-ui.html) · [HTML source](08-site-change-monitor/demo-ui.html)
 9. [Clinic Ops Report — 38s demo video](https://wellingtonmax.github.io/freelance-solutions-portfolio/09-clinic-ops-report/clinic-ops-demo.mp4) · [Project notes](09-clinic-ops-report/README.md) · [Sample report](09-clinic-ops-report/clinic-ops.html)
-10. [RPA Invoice Reconciliation — UiPath + Python study](10-rpa-invoice-reconciliation/README.md) · [UiPath workflow](10-rpa-invoice-reconciliation/Main.xaml) · [Sample summary](10-rpa-invoice-reconciliation/Output/summary.json)
+10. [RPA Invoice Reconciliation — UiPath + Python study](10-rpa-invoice-reconciliation/README.md) · [UiPath workflow](10-rpa-invoice-reconciliation/Main.xaml) · [Sample summary](10-rpa-invoice-reconciliation/Output/summary.json) · [Run the local CSV comparison panel](10-rpa-invoice-reconciliation/PANEL.md)
 
 > **Live on GitHub Pages.** The links above open interactive demonstrations, not production services. Browser previews use sample or local data; they are separate from the Python tools and do not provide a shared backend, accounts or customer data.
 
