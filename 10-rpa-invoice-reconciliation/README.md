@@ -5,6 +5,10 @@
 > with AI assistance. It is **not client work and not professional RPA
 > experience**.
 
+## Try the local CSV comparison panel
+
+The optional Python panel compares two fictional CSVs (invoices and purchase orders), flags missing records and amount differences, and exports a CSV. It runs locally and is not a hosted demo. See [setup, sample data, and tests](PANEL.md).
+
 ## Problem
 
 Accounts-payable teams receive supplier invoice exports and must check each
