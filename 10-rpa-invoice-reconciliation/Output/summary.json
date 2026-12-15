@@ -1,0 +1,16 @@
+{
+  "total": 12,
+  "approved": 4,
+  "exceptions": 8,
+  "approved_amount_brl": "55100.50",
+  "exception_reasons": {
+    "amount_variance_over_2pct": 3,
+    "due_date_before_issue_date": 1,
+    "duplicate_invoice_id": 1,
+    "invalid_tax_id_format": 1,
+    "missing_supplier_name": 1,
+    "non_positive_amount": 1,
+    "unknown_status": 1
+  },
+  "note": "Fictional study data. Human review required for exceptions."
+}

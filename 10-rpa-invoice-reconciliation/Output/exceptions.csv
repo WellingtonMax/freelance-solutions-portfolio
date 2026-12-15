@@ -1,0 +1,9 @@
+invoice_id,supplier_name,supplier_tax_id,po_number,issue_date,due_date,amount_brl,po_amount_brl,cost_center,status,exception_reasons
+NF-1003,Logistica Campo Gama,33444555000122,PO-5003,2026-12-03,2026-12-18,4200.00,4000.00,LOGISTICA,RECEIVED,amount_variance_over_2pct
+NF-1004,Tecnologia Delta,44555666000199,PO-5004,2026-12-04,2026-12-01,9800.00,9800.00,TI,RECEIVED,due_date_before_issue_date
+NF-1002,Manutencao Rede Beta,22333444000155,PO-5002,2026-12-02,2026-12-22,8300.50,8300.50,OPS-REDE,RECEIVED,duplicate_invoice_id
+NF-1006,Servicos Epsilon,123,PO-5006,2026-12-05,2026-12-25,1500.00,1500.00,ADMIN,RECEIVED,invalid_tax_id_format
+NF-1007,Consultoria Zeta,55666777000133,PO-5007,2026-12-06,2026-12-26,-300.00,300.00,FINANCEIRO,RECEIVED,non_positive_amount;amount_variance_over_2pct
+NF-1009,,77888999000166,PO-5009,2026-12-08,2026-12-28,6100.00,6100.00,OPS-REDE,RECEIVED,missing_supplier_name
+NF-1010,Seguranca Theta,88999000000177,PO-5010,2026-12-09,2026-12-29,5400.00,5400.00,SEGURANCA,UNKNOWN,unknown_status
+NF-1012,Engenharia Kappa,10111222000111,PO-5012,2026-12-11,2026-12-31,18900.00,18500.00,ENGENHARIA,RECEIVED,amount_variance_over_2pct

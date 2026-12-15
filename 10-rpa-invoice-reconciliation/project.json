@@ -1,0 +1,57 @@
+{
+  "dependencies": {
+    "UiPath.CSV.Activities": "[2.1.0]",
+    "UiPath.System.Activities": "[24.10.0]"
+  },
+  "description": "Study/preparation project (fictional data): invoice validation and reconciliation RPA in UiPath, mirroring reconcile.py. Not a client deliverable.",
+  "designOptions": {
+    "fileInfoCollection": [],
+    "libraryOptions": {
+      "includeOriginalXaml": false,
+      "privateWorkflows": []
+    },
+    "outputType": "Process",
+    "processOptions": {
+      "ignoredFiles": []
+    },
+    "projectProfile": "Developement",
+    "saveToCloud": false
+  },
+  "entitiesStores": [],
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "input": [],
+      "output": [],
+      "uniqueId": "rpa-invoice-reconciliation-main"
+    }
+  ],
+  "expressionLanguage": "VisualBasic",
+  "isTemplate": false,
+  "main": "Main.xaml",
+  "name": "RpaInvoiceReconciliationStudy",
+  "projectVersion": "1.0.0",
+  "publishData": {},
+  "runtimeOptions": {
+    "autoDispose": false,
+    "excludedLoggedData": [
+      "Private:*",
+      "*password*"
+    ],
+    "executionType": "Workflow",
+    "isAttended": false,
+    "isPausable": true,
+    "mustRestoreAllDependencies": true,
+    "netFrameworkLazyLoading": false,
+    "pipType": "ChildSession",
+    "readyForPiP": false,
+    "requiresUserInteraction": true,
+    "startsInPiP": false,
+    "supportsPersistence": false
+  },
+  "schemaVersion": "4.0",
+  "studioVersion": "24.10.0.0",
+  "targetFramework": "Windows",
+  "templateProjectData": {},
+  "webServices": []
+}
