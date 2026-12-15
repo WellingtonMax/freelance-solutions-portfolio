@@ -1,0 +1,71 @@
+import csv
+import io
+import unittest
+from threading import Thread
+from urllib.parse import urlencode
+from urllib.request import urlopen
+from urllib.error import HTTPError
+from wsgiref.simple_server import make_server
+from panel import application, compare, INVOICE_DEMO, ORDER_DEMO
+
+
+class ReconciliationTest(unittest.TestCase):
+    def test_demo(self):
+        self.assertEqual([x[-1] for x in compare(INVOICE_DEMO, ORDER_DEMO)],
+                         ["exact", "variance", "no_order", "no_invoice"])
+
+    def test_tolerance_boundaries(self):
+        head = "invoice_id,po_number,amount_brl\n"
+        for price, expected in [("102.00", "within_tolerance"), ("98.00", "within_tolerance"),
+                                ("102.01", "variance"), ("97.99", "variance")]:
+            self.assertEqual(compare(head + f"N,PO-101,{price}\n", ORDER_DEMO)[0][-1], expected)
+
+    def test_multiple_invoices_never_marked_matched(self):
+        rows = compare(INVOICE_DEMO + "NF-8,PO-101,100.00\n", ORDER_DEMO)
+        self.assertEqual([r[-1] for r in rows if r[1] == "PO-101"], ["ambiguous"] * 2)
+
+    def test_duplicate_and_invalid_fields(self):
+        for bad, message in [("NF-1,PO-101,1\n", "duplicado"), ("=1,PO-101,1\n", "inválidos"),
+                             ("NF-5,PO-101,NaN\n", "valor positivo"), ("NF-6,PO-101,0\n", "valor positivo")]:
+            with self.assertRaisesRegex(ValueError, message):
+                compare(INVOICE_DEMO + bad, ORDER_DEMO)
+        with self.assertRaisesRegex(ValueError, "duplicado"):
+            compare(INVOICE_DEMO, ORDER_DEMO + "PO-101,100\n")
+
+    def test_bom_and_empty_valid_file(self):
+        self.assertEqual(len(compare("\ufeffinvoice_id,po_number,amount_brl\r\n", ORDER_DEMO)), 3)
+
+    def test_http_home_compare_export_and_invalid(self):
+        with make_server("127.0.0.1", 0, application) as server:
+            thread = Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            url = f"http://127.0.0.1:{server.server_port}/"
+            def post(action, invoices=INVOICE_DEMO):
+                return urlopen(url, urlencode(dict(invoices=invoices, orders=ORDER_DEMO, action=action)).encode(), timeout=5)
+            try:
+                with urlopen(url, timeout=5) as response:
+                    self.assertIn("Comparar CSVs", response.read().decode())
+                with post("compare") as response:
+                    html = response.read().decode()
+                    self.assertIn("Valor divergente", html)
+                    self.assertIn("Exportar CSV", html)
+                with post("export") as response:
+                    self.assertIn("attachment", response.headers["Content-Disposition"])
+                    rows = list(csv.DictReader(io.StringIO(response.read().decode())))
+                    self.assertEqual(len(rows), 4)
+                    self.assertEqual(rows[1]["difference_brl"], "10.00")
+                with self.assertRaises(HTTPError) as failure:
+                    post("compare", "<script>bad()</script>")
+                with failure.exception as response:
+                    self.assertEqual(response.code, 400)
+                    html = response.read().decode()
+                    self.assertIn("cabeçalho esperado", html)
+                    self.assertIn("&lt;script&gt;bad()", html)
+                    self.assertNotIn("<script>bad()", html)
+            finally:
+                server.shutdown()
+                thread.join(5)
+
+
+if __name__ == "__main__":
+    unittest.main()
