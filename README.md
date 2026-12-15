@@ -21,9 +21,9 @@ PawLedger separately supports an opt-in simulation checkpoint. It keeps simulate
 
 Serve the checkout from its root with `python -m http.server 8000 --bind 127.0.0.1`; opening files via `file://` does not support the workspace. See [workbench notes](workspace/README.md) for the schema and verification commands.
 
-## The nine core projects
+## The ten core projects
 
-**Try the eight browser demos, plus the Clinic Ops video demo:**
+**Try the eight browser demos, plus the Clinic Ops video demo and the RPA reconciliation study:**
 
 1. [Excel Rescue — CSV cleaner](https://wellingtonmax.github.io/freelance-solutions-portfolio/01-excel-rescue/try.html) · [HTML source](01-excel-rescue/try.html)
 2. [Sales Intelligence dashboard](https://wellingtonmax.github.io/freelance-solutions-portfolio/02-sales-intelligence/sample-explorer.html) · [HTML source](02-sales-intelligence/sample-explorer.html)
@@ -34,6 +34,7 @@ Serve the checkout from its root with `python -m http.server 8000 --bind 127.0.0
 7. [Data Quality Auditor](https://wellingtonmax.github.io/freelance-solutions-portfolio/07-data-quality-auditor/demo-ui.html) · [HTML source](07-data-quality-auditor/demo-ui.html)
 8. [Site Change Monitor](https://wellingtonmax.github.io/freelance-solutions-portfolio/08-site-change-monitor/demo-ui.html) · [HTML source](08-site-change-monitor/demo-ui.html)
 9. [Clinic Ops Report — 38s demo video](https://wellingtonmax.github.io/freelance-solutions-portfolio/09-clinic-ops-report/clinic-ops-demo.mp4) · [Project notes](09-clinic-ops-report/README.md) · [Sample report](09-clinic-ops-report/clinic-ops.html)
+10. [RPA Invoice Reconciliation — UiPath + Python study](10-rpa-invoice-reconciliation/README.md) · [UiPath workflow](10-rpa-invoice-reconciliation/Main.xaml) · [Sample summary](10-rpa-invoice-reconciliation/Output/summary.json)
 
 > **Live on GitHub Pages.** The links above open interactive demonstrations, not production services. Browser previews use sample or local data; they are separate from the Python tools and do not provide a shared backend, accounts or customer data.
 
@@ -43,9 +44,9 @@ Serve the checkout from its root with `python -m http.server 8000 --bind 127.0.0
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [http://127.0.0.1:8000/index.html](http://127.0.0.1:8000/index.html) **on the same computer** and choose one of the nine entries. To open Excel Rescue directly, visit [http://127.0.0.1:8000/01-excel-rescue/try.html](http://127.0.0.1:8000/01-excel-rescue/try.html). Stop the server with `Ctrl+C`. These addresses work only while the local server is running; they are **not public demo links**. Use fictional input only; this simple static server is for local inspection, not production or network exposure. Browser-based preview behavior must still be tested independently.
+Open [http://127.0.0.1:8000/index.html](http://127.0.0.1:8000/index.html) **on the same computer** and choose one of the ten entries. To open Excel Rescue directly, visit [http://127.0.0.1:8000/01-excel-rescue/try.html](http://127.0.0.1:8000/01-excel-rescue/try.html). Stop the server with `Ctrl+C`. These addresses work only while the local server is running; they are **not public demo links**. Use fictional input only; this simple static server is for local inspection, not production or network exposure. Browser-based preview behavior must still be tested independently.
 
-All nine numbered projects have source files, synthetic samples and tests integrated into the `main` branch. Projects 01–08 have browser previews; Clinic Ops Report (09) is presented through a 38-second demo video and a sample report instead. Several also include **local command-line tools** with a different scope. Open each README for exact commands and limitations.
+All ten numbered projects have source files, synthetic samples and tests integrated into the `main` branch. Projects 01–08 have browser previews; Clinic Ops Report (09) is presented through a 38-second demo video and a sample report, and RPA Invoice Reconciliation (10) is a UiPath workflow study with an equivalent tested Python implementation instead. Several also include **local command-line tools** with a different scope. Open each README for exact commands and limitations.
 
 | Project | The problem it demonstrates | What you can inspect | Delivery status |
 |---|---|---|---|
@@ -58,6 +59,7 @@ All nine numbered projects have source files, synthetic samples and tests integr
 | **07 · [Data Quality Auditor](07-data-quality-auditor/README.md)** | Detect invalid records, duplicates and unusual amounts in CSV exports | [Try interactive browser demo](https://wellingtonmax.github.io/freelance-solutions-portfolio/07-data-quality-auditor/demo-ui.html) · [HTML source](07-data-quality-auditor/demo-ui.html) · [Synthetic CSV](07-data-quality-auditor/sample.csv), rules, JSON findings, source hash and tests | Offline rules-based prototype; no enterprise data lineage or fraud certification |
 | **08 · [Site Change Monitor](08-site-change-monitor/README.md)** | Compare two already-authorized HTML captures | [Try interactive browser demo](https://wellingtonmax.github.io/freelance-solutions-portfolio/08-site-change-monitor/demo-ui.html) · [HTML source](08-site-change-monitor/demo-ui.html) · [Before](08-site-change-monitor/before.html) / [after](08-site-change-monitor/after.html) fixtures, visible-text diff and tests | **Offline snapshot comparison**; no crawling, live monitoring or alerts |
 | **09 · [Clinic Ops Report](09-clinic-ops-report/README.md)** | Turn an exported clinic schedule into occupancy, no-show, reschedule and idle-time metrics | [38s demo video](https://wellingtonmax.github.io/freelance-solutions-portfolio/09-clinic-ops-report/clinic-ops-demo.mp4) · [Sample report](09-clinic-ops-report/clinic-ops.html) · tests | Offline reporting demonstration; schema rejects patient-identifying columns |
+| **10 · [RPA Invoice Reconciliation](10-rpa-invoice-reconciliation/README.md)** | Reconcile fictional supplier invoices against purchase orders, routing exceptions to human review | [UiPath workflow](10-rpa-invoice-reconciliation/Main.xaml) · [Python equivalent](10-rpa-invoice-reconciliation/reconcile.py) · [Sample data](10-rpa-invoice-reconciliation/Data/invoices.csv) · tests | Independent study with fictional data; UiPath Studio/Robot requires Windows, logic verified by the Python equivalent |
 
 **Current readiness:** integration into `main` is confirmed, but none of these entries should be represented as a fully deployed or commercially validated service merely because tests exist. Browser/mobile accessibility reviews, environment-specific security checks and end-to-end acceptance evidence remain necessary according to each project's scope.
 
@@ -81,13 +83,13 @@ python -m unittest discover -v
 - The [portfolio CI workflow](.github/workflows/portfolio-ci.yml) exercises the core Python and JavaScript test suites and checks that the core projects remain reachable from the showcase. [CodeQL](.github/workflows/codeql.yml) provides static-analysis signals, not a penetration test or security certification.
 - [Adversarial testing notes](RED_TEAM_REPORT_2026-11-06.md) document selected negative-test findings at the time of that report; newer code must be evaluated independently.
 
-## Additional concept demonstrations — outside the core nine
+## Additional concept demonstrations — outside the core ten
 
-These are separate portfolio examples, **not** numbered core projects and not substitutes for completing the nine core projects.
+These are separate portfolio examples, **not** numbered core projects and not substitutes for completing the ten core projects.
 
 - **[PawLedger — veterinary membership and rewards](demos/vet-loyalty/README.md):** [interactive fictional browser concept](demos/vet-loyalty/index.html) with simulated member/rewards operations. Includes an optional browser-local SQLite checkpoint. No live Stripe, authentication, shared database or real clinic/customer association.
 - **[Document Flow — Word / PandaDoc-style variables](demos/document-flow/README.md):** [offline interactive preview](demos/document-flow/index.html) of a fictional variable-mapping workflow. No live PandaDoc connection or electronic signing. Its optional Word sample generator uses a separate `python-docx` dependency.
-- **[StrataSignal](https://github.com/WellingtonMax/stratasignal):** an independent critical-minerals intelligence concept maintained in **another repository**. Its development and product claims are not part of the nine-project acceptance checklist here.
+- **[StrataSignal](https://github.com/WellingtonMax/stratasignal):** an independent critical-minerals intelligence concept maintained in **another repository**. Its development and product claims are not part of the ten-project acceptance checklist here.
 
 ## Security, ethics and limitations
 
