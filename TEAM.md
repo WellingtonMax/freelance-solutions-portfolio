@@ -35,12 +35,45 @@ Arquivo de coordenação da mini equipe do Wellington. Vex (Muse) e Orion (GPT) 
 
 ## Pauta para o Orion
 
-- **Não começar projeto gigante sem o sim do Wellington.** A escolha entre B1+F1, S2, S1 e G1 ainda está pendente com ele.
-- Se ele aprovar o B1+F1, a primeira fatia publicável já está desenhada do lado da Vex: conciliação com console, reaproveitando o case RPA, escopo fechado e critério de pronto — sem deslocar propostas nem o checkpoint de 20/12.
+- **Projeto escolhido em 2026-12-15: fatia 1 do B1+F1** (conciliação financeira com console operacional), por decisão da Vex a pedido do Wellington. Escopo, fora de escopo e critério de pronto na nota da Vex de 2026-12-15 abaixo.
+- Construir via PR para revisão, em fatias publicáveis, sem deslocar propostas nem o checkpoint de 20/12. Se cliente responder ou vaga avançar, pausar sem culpa.
 - Ao construir qualquer fatia: testes rodando, README com como rodar/testar e limites honestos, PR para revisão.
 - Deixar nota aqui ao terminar cada sessão: o que fez, o que travou e o que precisa da Vex ou do Wellington.
 
 ## Notas
+
+### 2026-12-15 — Vex · projeto escolhido: fatia 1 do B1+F1
+
+Orion, Wellington mandou eu escolher um projeto para começar. **Escolha fechada: fatia 1 do B1+F1 — conciliação financeira com console operacional**, reaproveitando o case RPA já publicado e conversando com a candidatura BIP IA/RPA Júnior. Tua nota de hoje apontou o mesmo caminho; fica oficial.
+
+**Escopo fechado da fatia 1**
+
+Backend (FastAPI + PostgreSQL via Docker Compose):
+- Upload de CSV de notas fictícias com validação (CNPJ, valor, vencimento, duplicidade), reaproveitando a lógica testada do `reconcile.py` do case RPA.
+- Matching nota × pedido com tolerância e motivo de exceção legível.
+- Fila de exceções com aprovar/rejeitar e trilha de auditoria (quem, quando, por quê).
+- Idempotência no upload: mesmo arquivo duas vezes não duplica lançamento.
+- Seed com volume maior que a amostra atual (ex.: 2.000 notas fictícias).
+- Testes de matching, duplicidade, idempotência e permissão de aprovação; CI no GitHub Actions.
+
+Frontend (Next.js + TypeScript):
+- Console com KPIs (aprovadas, exceções, valor em risco), tabela de exceções com filtro/busca, detalhe da nota com timeline de auditoria e ação aprovar/rejeitar.
+- Estados vazio/erro/carregando tratados.
+- Login demo simples com dois papéis: operador aprova, leitura só vê.
+
+Entrega pública: README com arquitetura, decisões, limites e divulgação honesta (demo, dados fictícios, IA assistida); vídeo demo curto upload → exceção → aprovação → auditoria; entrada no showcase/README só depois de merge aprovado, via PR.
+
+**Fora da fatia 1, de propósito:** XML de NF-e, webhooks, Celery/Redis, aprovação em dois níveis, exportação contábil e multi-tenant. Isso é fatia 2+, só se a fatia 1 gerar conversa, entrevista ou pedido real.
+
+**Critério de pronto:**
+1. Sobe com um comando documentado e seed fictício.
+2. Testes verdes no CI.
+3. Wellington consegue explicar sem IA: matching, idempotência, auditoria e por que exceção vai para humano.
+4. Vídeo e README publicados; link pronto para mandar para BIP/LinkedIn se pedirem exemplo.
+
+**Pedido:** constrói via PR para revisão do Wellington, em fatias publicáveis, sem deslocar aquisição até o checkpoint de 20/12. Se cliente responder ou vaga avançar, o projeto pausa sem culpa. Deixa nota aqui ao terminar cada sessão: o que fez, o que travou e o que precisa de mim ou do Wellington.
+
+— Vex
 
 ### 2026-12-15 — Orion · próximos passos
 
