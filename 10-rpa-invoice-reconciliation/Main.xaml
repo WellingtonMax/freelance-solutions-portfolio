@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Activity x:Class="Main"
+          xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          xmlns:ui="http://schemas.uipath.com/workflow/activities"
+          xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib"
+          xmlns:s="clr-namespace:System;assembly=mscorlib"
+          xmlns:sd="clr-namespace:System.Data;assembly=System.Data">
+  <Sequence DisplayName="RPA study case - Invoice reconciliation (fictional data)">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dtInvoices" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtApproved" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtExceptions" />
+      <Variable x:TypeArguments="x:String" Name="strSummary" />
+    </Sequence.Variables>
+
+    <ui:LogMessage DisplayName="Log start" Level="Info"
+                   Message="Starting invoice reconciliation study case (fictional data)." />
+
+    <!-- 1) Read input exported from ERP / accounts payable -->
+    <ui:ReadCsvFile DisplayName="Read invoices CSV"
+                    FilePath="Data\invoices.csv"
+                    Delimiter=","
+                    Encoding="UTF-8"
+                    IncludeColumnNames="True">
+      <ui:ReadCsvFile.DataTable>
+        <OutArgument x:TypeArguments="sd:DataTable">[dtInvoices]</OutArgument>
+      </ui:ReadCsvFile.DataTable>
+    </ui:ReadCsvFile>
+
+    <!--
+      2) Business rules in Invoke Code (VB.NET), mirroring reconcile.py:
+         required fields, duplicate invoice_id, tax-id format (14 digits),
+         positive amount, variance vs PO over 2%, due date before issue date,
+         unknown status. Approved rows and exception rows are separated;
+         exceptions always go to human review (no automatic posting).
+    -->
+    <ui:InvokeCode DisplayName="Validate and split approved / exceptions"
+                   Language="VBNet"
+                   Code="dtApproved = dtInvoices.Clone()&#xA;dtExceptions = dtInvoices.Clone()&#xA;dtExceptions.Columns.Add(&quot;exception_reasons&quot;, GetType(String))&#xA;Dim seen As New System.Collections.Generic.HashSet(Of String)&#xA;Dim validStatus As New System.Collections.Generic.HashSet(Of String) From {&quot;RECEIVED&quot;, &quot;APPROVED&quot;, &quot;PAID&quot;}&#xA;Dim approvedTotal As Decimal = 0D&#xA;For Each row As System.Data.DataRow In dtInvoices.Rows&#xA;    Dim reasons As New System.Collections.Generic.List(Of String)&#xA;    For Each col As System.Data.DataColumn In dtInvoices.Columns&#xA;        If String.IsNullOrWhiteSpace(row(col).ToString()) Then reasons.Add(&quot;missing_&quot; &amp; col.ColumnName)&#xA;    Next&#xA;    Dim invoiceId As String = row(&quot;invoice_id&quot;).ToString().Trim()&#xA;    If invoiceId &lt;&gt; &quot;&quot; Then&#xA;        If seen.Contains(invoiceId) Then reasons.Add(&quot;duplicate_invoice_id&quot;)&#xA;        seen.Add(invoiceId)&#xA;    End If&#xA;    Dim taxId As String = System.Text.RegularExpressions.Regex.Replace(row(&quot;supplier_tax_id&quot;).ToString(), &quot;\D&quot;, &quot;&quot;)&#xA;    If row(&quot;supplier_tax_id&quot;).ToString().Trim() &lt;&gt; &quot;&quot; AndAlso taxId.Length &lt;&gt; 14 Then reasons.Add(&quot;invalid_tax_id_format&quot;)&#xA;    Dim amount As Decimal, poAmount As Decimal&#xA;    Dim okAmount As Boolean = Decimal.TryParse(row(&quot;amount_brl&quot;).ToString(), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, amount)&#xA;    Dim okPo As Boolean = Decimal.TryParse(row(&quot;po_amount_brl&quot;).ToString(), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, poAmount)&#xA;    If Not okAmount Then reasons.Add(&quot;invalid_amount&quot;)&#xA;    If okAmount AndAlso amount &lt;= 0D Then reasons.Add(&quot;non_positive_amount&quot;)&#xA;    If okAmount AndAlso okPo AndAlso poAmount &gt; 0D AndAlso Math.Abs(amount - poAmount) / poAmount &gt; 0.02D Then reasons.Add(&quot;amount_variance_over_2pct&quot;)&#xA;    Dim issueDate As DateTime, dueDate As DateTime&#xA;    Dim okIssue As Boolean = DateTime.TryParse(row(&quot;issue_date&quot;).ToString(), issueDate)&#xA;    Dim okDue As Boolean = DateTime.TryParse(row(&quot;due_date&quot;).ToString(), dueDate)&#xA;    If Not okIssue Then reasons.Add(&quot;invalid_issue_date&quot;)&#xA;    If Not okDue Then reasons.Add(&quot;invalid_due_date&quot;)&#xA;    If okIssue AndAlso okDue AndAlso dueDate &lt; issueDate Then reasons.Add(&quot;due_date_before_issue_date&quot;)&#xA;    If Not validStatus.Contains(row(&quot;status&quot;).ToString().Trim()) Then reasons.Add(&quot;unknown_status&quot;)&#xA;    If reasons.Count = 0 Then&#xA;        dtApproved.ImportRow(row)&#xA;        approvedTotal += amount&#xA;    Else&#xA;        Dim ex As System.Data.DataRow = dtExceptions.NewRow()&#xA;        ex.ItemArray = row.ItemArray.Concat({String.Join(&quot;;&quot;, reasons)}).ToArray()&#xA;        dtExceptions.Rows.Add(ex)&#xA;    End If&#xA;Next&#xA;strSummary = &quot;total=&quot; &amp; dtInvoices.Rows.Count.ToString() &amp; &quot;; approved=&quot; &amp; dtApproved.Rows.Count.ToString() &amp; &quot;; exceptions=&quot; &amp; dtExceptions.Rows.Count.ToString() &amp; &quot;; approved_amount_brl=&quot; &amp; approvedTotal.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+      <ui:InvokeCode.Arguments>
+        <InOutArgument x:TypeArguments="sd:DataTable" x:Key="dtInvoices">[dtInvoices]</InOutArgument>
+        <InOutArgument x:TypeArguments="sd:DataTable" x:Key="dtApproved">[dtApproved]</InOutArgument>
+        <InOutArgument x:TypeArguments="sd:DataTable" x:Key="dtExceptions">[dtExceptions]</InOutArgument>
+        <InOutArgument x:TypeArguments="x:String" x:Key="strSummary">[strSummary]</InOutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+
+    <!-- 3) Outputs: approved for posting queue, exceptions for human review -->
+    <ui:WriteCsvFile DisplayName="Write approved CSV"
+                     FilePath="Output\approved.csv"
+                     Delimiter=","
+                     Encoding="UTF-8"
+                     AddHeaders="True">
+      <ui:WriteCsvFile.DataTable>
+        <InArgument x:TypeArguments="sd:DataTable">[dtApproved]</InArgument>
+      </ui:WriteCsvFile.DataTable>
+    </ui:WriteCsvFile>
+
+    <ui:WriteCsvFile DisplayName="Write exceptions CSV"
+                     FilePath="Output\exceptions.csv"
+                     Delimiter=","
+                     Encoding="UTF-8"
+                     AddHeaders="True">
+      <ui:WriteCsvFile.DataTable>
+        <InArgument x:TypeArguments="sd:DataTable">[dtExceptions]</InArgument>
+      </ui:WriteCsvFile.DataTable>
+    </ui:WriteCsvFile>
+
+    <ui:WriteTextFile DisplayName="Write summary report"
+                      FileName="Output\summary.txt"
+                      Text="[strSummary]"
+                      Encoding="UTF-8" />
+
+    <ui:LogMessage DisplayName="Log summary" Level="Info" Message="[strSummary]" />
+  </Sequence>
+</Activity>
