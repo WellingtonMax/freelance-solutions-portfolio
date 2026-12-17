@@ -66,10 +66,10 @@ async function main() {
       }
     }
     await open('home');
-    assert.equal(await page.locator('.grid article:visible').count(),7);
+    assert.equal(await page.locator('.grid article:visible').count(),9);
     await page.selectOption('#catalog-theme','Operations');
-    assert.equal(await page.locator('.grid article:visible').count(),2);
-    await check('#catalog-status','Showing 2 of 7');
+    assert.equal(await page.locator('.grid article:visible').count(),4);
+    await check('#catalog-status','Showing 4 of 9 projects.');
     await open('excel');
     await click('#sample'); await check('#totals','1 accepted'); await save();
     await open('sales');

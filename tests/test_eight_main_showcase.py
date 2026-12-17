@@ -1,4 +1,4 @@
-"""Regression guard: the eight integrated projects must remain discoverable.
+"""Regression guard: the ten integrated projects must remain discoverable.
 
 Static source contract only, not a browser or deployment test. Uses synthetic demos.
 """
@@ -20,6 +20,8 @@ EXPECTED = {
     "06": ("Document Factory", "06-document-factory/README.md"),
     "07": ("Data Quality Auditor", "07-data-quality-auditor/README.md"),
     "08": ("Site Change Monitor", "08-site-change-monitor/README.md"),
+    "09": ("Clinic Ops Report", "09-clinic-ops-report/README.md"),
+    "10": ("RPA Invoice Reconciliation", "10-rpa-invoice-reconciliation/README.md"),
 }
 
 
@@ -29,9 +31,9 @@ class MainShowcaseTests(unittest.TestCase):
         cls.page = (ROOT / "index.html").read_text(encoding="utf-8")
         cls.readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
-    def test_exactly_eight_numbered_cards_and_no_unapproved_projects(self):
+    def test_exactly_ten_numbered_cards_and_no_unapproved_projects(self):
         numbers = re.findall(r"<span>(0[1-9]|10) /", self.page)
-        self.assertEqual(numbers, ["01", "05", "02", "03", "04", "06", "07", "08"])
+        self.assertEqual(numbers, ["01", "05", "02", "03", "04", "06", "07", "08", "09", "10"])
         self.assertNotIn("Bug Fix Laboratory", self.page)
         self.assertNotIn("Business Operations API", self.page)
 
@@ -95,7 +97,7 @@ class MainShowcaseTests(unittest.TestCase):
                 self.assertTrue((ROOT / target).is_file())
 
     def test_readme_matches_integrated_tree(self):
-        self.assertIn("## The eight core projects", self.readme)
+        self.assertIn("## The ten core projects", self.readme)
         self.assertNotIn("Planned portfolio expansion", self.readme)
         for number, (_, target) in EXPECTED.items():
             with self.subTest(project=number):
