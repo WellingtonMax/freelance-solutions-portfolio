@@ -70,6 +70,10 @@ class ReconciliationTest(unittest.TestCase):
                     self.assertEqual([r["invoice_id"] for r in rows], ["NF-2", "NF-3"])
                 with post("compare", "invoice_id,po_number,amount_brl\nNF-1,PO-101,100.00\nNF-2,PO-102,202.00\nNF-4,PO-104,80.00\n", review=True) as response:
                     self.assertIn("Nenhum registro para revisar.", response.read().decode())
+                with post("export", INVOICE_DEMO + "NF-8,PO-101,100.00\n", review=True) as response:
+                    rows = list(csv.DictReader(io.StringIO(response.read().decode())))
+                    self.assertEqual([row["status"] for row in rows],
+                                     ["ambiguous", "variance", "no_order", "ambiguous", "no_invoice"])
                 with self.assertRaises(HTTPError) as failure:
                     post("compare", "<script>bad()</script>")
                 with failure.exception as response:
@@ -78,6 +82,11 @@ class ReconciliationTest(unittest.TestCase):
                     self.assertIn("cabeçalho esperado", html)
                     self.assertIn("&lt;script&gt;bad()", html)
                     self.assertNotIn("<script>bad()", html)
+                    self.assertIn('href="/">Restaurar exemplo</a>', html)
+                with urlopen(url, timeout=5) as response:
+                    html = response.read().decode()
+                    self.assertIn("NF-1,PO-101,100.00", html)
+                    self.assertNotIn('value="review" checked', html)
             finally:
                 server.shutdown()
                 thread.join(5)
