@@ -11,6 +11,7 @@ on:
       - '06-document-factory/**'
       - '07-data-quality-auditor/**'
       - '08-site-change-monitor/**'
+      - '10-rpa-invoice-reconciliation/**'
       - '.github/workflows/portfolio-ci.yml'
       - 'assets/**'
       - 'demos/**'
@@ -39,6 +40,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
+      - name: RPA invoice reconciliation panel
+        working-directory: 10-rpa-invoice-reconciliation
+        run: python -m unittest -v test_panel
       - uses: actions/setup-node@v4
         with:
           node-version: '22.15.0'
