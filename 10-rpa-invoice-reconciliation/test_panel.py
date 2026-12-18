@@ -40,8 +40,11 @@ class ReconciliationTest(unittest.TestCase):
             thread = Thread(target=server.serve_forever, daemon=True)
             thread.start()
             url = f"http://127.0.0.1:{server.server_port}/"
-            def post(action, invoices=INVOICE_DEMO):
-                return urlopen(url, urlencode(dict(invoices=invoices, orders=ORDER_DEMO, action=action)).encode(), timeout=5)
+            def post(action, invoices=INVOICE_DEMO, review=False):
+                fields = dict(invoices=invoices, orders=ORDER_DEMO, action=action)
+                if review:
+                    fields["scope"] = "review"
+                return urlopen(url, urlencode(fields).encode(), timeout=5)
             try:
                 with urlopen(url, timeout=5) as response:
                     self.assertIn("Comparar CSVs", response.read().decode())
@@ -54,6 +57,23 @@ class ReconciliationTest(unittest.TestCase):
                     rows = list(csv.DictReader(io.StringIO(response.read().decode())))
                     self.assertEqual(len(rows), 4)
                     self.assertEqual(rows[1]["difference_brl"], "10.00")
+                invoices = INVOICE_DEMO + "NF-4,PO-104,80.80\n"
+                with post("compare", invoices, review=True) as response:
+                    html = response.read().decode()
+                    self.assertIn('value="review" checked', html)
+                    self.assertIn("Mostrando 2 registros para revisão", html)
+                    self.assertIn("<td>NF-2</td>", html)
+                    self.assertNotIn("<td>NF-1</td>", html)
+                    self.assertNotIn("<td>NF-4</td>", html)
+                with post("export", invoices, review=True) as response:
+                    rows = list(csv.DictReader(io.StringIO(response.read().decode())))
+                    self.assertEqual([r["invoice_id"] for r in rows], ["NF-2", "NF-3"])
+                with post("compare", "invoice_id,po_number,amount_brl\nNF-1,PO-101,100.00\nNF-2,PO-102,202.00\nNF-4,PO-104,80.00\n", review=True) as response:
+                    self.assertIn("Nenhum registro para revisar.", response.read().decode())
+                with post("export", INVOICE_DEMO + "NF-8,PO-101,100.00\n", review=True) as response:
+                    rows = list(csv.DictReader(io.StringIO(response.read().decode())))
+                    self.assertEqual([row["status"] for row in rows],
+                                     ["ambiguous", "variance", "no_order", "ambiguous", "no_invoice"])
                 with self.assertRaises(HTTPError) as failure:
                     post("compare", "<script>bad()</script>")
                 with failure.exception as response:
@@ -62,6 +82,11 @@ class ReconciliationTest(unittest.TestCase):
                     self.assertIn("cabeçalho esperado", html)
                     self.assertIn("&lt;script&gt;bad()", html)
                     self.assertNotIn("<script>bad()", html)
+                    self.assertIn('href="/">Restaurar exemplo</a>', html)
+                with urlopen(url, timeout=5) as response:
+                    html = response.read().decode()
+                    self.assertIn("NF-1,PO-101,100.00", html)
+                    self.assertNotIn('value="review" checked', html)
             finally:
                 server.shutdown()
                 thread.join(5)
