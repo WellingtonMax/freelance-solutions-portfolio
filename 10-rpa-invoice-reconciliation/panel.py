@@ -19,7 +19,13 @@ LABELS = dict(exact="Valor igual", within_tolerance="Dentro da tolerância", var
 
 
 def read_csv(source, columns, side):
-    reader = csv.reader(io.StringIO(source.lstrip("\ufeff"), newline=""), strict=True)
+    stream = io.StringIO(source.lstrip("\ufeff"), newline="")
+    first_line = stream.readline().rstrip("\r\n")
+    stream.seek(0)
+    if first_line == ";".join(columns):
+        raise ValueError(f"{side}: o arquivo usa ponto e vírgula. Exporte o CSV com "
+                         "colunas separadas por vírgula e valores com ponto decimal (ex.: 125.50).")
+    reader = csv.reader(stream, strict=True)
     records, seen = [], set()
     try:
         if tuple(next(reader, [])) != columns:
