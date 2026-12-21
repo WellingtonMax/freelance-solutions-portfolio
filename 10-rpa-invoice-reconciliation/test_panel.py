@@ -33,6 +33,16 @@ class ReconciliationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicado"):
             compare(INVOICE_DEMO, ORDER_DEMO + "PO-101,100\n")
 
+    def test_semicolon_csv_reports_format_without_converting_amounts(self):
+        cases = [
+            ("\ufeffinvoice_id;po_number;amount_brl\r\nNF-1;PO-101;125,50\r\n", ORDER_DEMO, "Notas"),
+            (INVOICE_DEMO, "po_number;po_amount_brl\nPO-101;125,50\n", "Pedidos"),
+        ]
+        for invoices, orders, side in cases:
+            with self.subTest(side=side):
+                with self.assertRaisesRegex(ValueError, rf"^{side}: .*ponto e vírgula.*125\.50"):
+                    compare(invoices, orders)
+
     def test_bom_and_empty_valid_file(self):
         self.assertEqual(len(compare("\ufeffinvoice_id,po_number,amount_brl\r\n", ORDER_DEMO)), 3)
 
