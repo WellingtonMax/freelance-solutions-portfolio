@@ -1,12 +1,13 @@
 import csv
 import io
 import unittest
+from html.parser import HTMLParser
 from threading import Thread
 from urllib.parse import urlencode
 from urllib.request import urlopen
 from urllib.error import HTTPError
 from wsgiref.simple_server import make_server
-from panel import application, compare, INVOICE_DEMO, ORDER_DEMO
+from panel import application, compare, INVOICE_DEMO, ORDER_DEMO, render
 
 
 class ReconciliationTest(unittest.TestCase):
@@ -34,6 +35,33 @@ class ReconciliationTest(unittest.TestCase):
 
     def test_bom_and_empty_valid_file(self):
         self.assertEqual(len(compare("\ufeffinvoice_id,po_number,amount_brl\r\n", ORDER_DEMO)), 3)
+
+    def test_csv_format_hints_are_linked_to_inputs(self):
+        class Fields(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.elements = {}
+
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if "id" in attrs:
+                    self.elements[attrs["id"]] = (tag, attrs)
+
+        html = render(INVOICE_DEMO, ORDER_DEMO)
+        parser = Fields()
+        parser.feed(html)
+        for field, header in (
+            ("invoices", "invoice_id,po_number,amount_brl"),
+            ("orders", "po_number,po_amount_brl"),
+        ):
+            with self.subTest(field=field):
+                tag, attrs = parser.elements[field]
+                self.assertEqual(tag, "textarea")
+                hint = attrs["aria-describedby"]
+                self.assertEqual(parser.elements[hint][0], "p")
+                self.assertIn(f'id="{hint}" class="format">Cabeçalho: <code>{header}</code>', html)
+        self.assertIn("125.50", html)
+        self.assertIn("250 KB", html)
 
     def test_http_home_compare_export_and_invalid(self):
         with make_server("127.0.0.1", 0, application) as server:
