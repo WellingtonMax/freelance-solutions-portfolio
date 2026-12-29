@@ -11,6 +11,7 @@ on:
       - '06-document-factory/**'
       - '07-data-quality-auditor/**'
       - '08-site-change-monitor/**'
+      - '10-rpa-invoice-reconciliation/**'
       - '.github/workflows/portfolio-ci.yml'
       - 'assets/**'
       - 'demos/**'
@@ -39,11 +40,16 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
+      - name: RPA invoice reconciliation panel
+        working-directory: 10-rpa-invoice-reconciliation
+        run: python -m unittest -v test_panel
       - uses: actions/setup-node@v4
         with:
           node-version: '22.15.0'
       - name: Verify Node.js runtime
         run: node --version
+      - name: Reconciliation CSV import concurrency
+        run: node 10-rpa-invoice-reconciliation/test_import_race.cjs
       - name: Excel Rescue
         working-directory: 01-excel-rescue
         run: python -m unittest discover -v
@@ -97,5 +103,7 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/workbench-qa" --no-audit --no-fund playwright@1.56.0
           "$RUNNER_TEMP/workbench-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Chromium reconciliation import and export
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/workbench-qa/node_modules/playwright" node 10-rpa-invoice-reconciliation/test_panel_browser.cjs
       - name: Verify browser workflows, local SQLite, and mobile layouts
         run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/workbench-qa/node_modules/playwright" node scripts/check-workbench.cjs

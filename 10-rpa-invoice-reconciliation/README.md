@@ -5,6 +5,15 @@
 > with AI assistance. It is **not client work and not professional RPA
 > experience**.
 
+## Try the local review panel
+
+Start with the [30-second sample walkthrough](PANEL.md), no installation
+needed to read it. To try the interactive version, run `python panel.py`
+from this case folder and open <http://127.0.0.1:8010/>. Compare the
+preloaded fictional invoices and purchase orders, then filter and export
+only the rows that need review. This separate Python demo does not require
+UiPath or post payments. It is not hosted on the public showcase.
+
 ## Problem
 
 Accounts-payable teams receive supplier invoice exports and must check each
@@ -12,7 +21,7 @@ invoice before posting it. Doing that by hand is slow and error-prone; posting
 a doubtful invoice automatically is worse. This robot validates every invoice
 and splits the result into two queues:
 
-- **Approved** — safe to post.
+- **Approved** — passed the sample validation rules; not an authorization to post.
 - **Exceptions** — sent to a human with the exact reason(s) it failed.
 
 Nothing doubtful is posted on its own.

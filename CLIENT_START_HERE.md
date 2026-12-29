@@ -24,6 +24,7 @@ Yes. Every completed demonstration aims to include:
 | You need repeatable quotation output | [Document Factory](06-document-factory/README.md) | JSON-to-HTML quotation, synthetic sample and tests |
 | You need to audit inconsistent CSV records | [Data Quality Auditor](07-data-quality-auditor/README.md) | Schema checks, deduplication/anomaly findings and audit trail |
 | You need to compare permitted local HTML snapshots | [Site Change Monitor](08-site-change-monitor/README.md) | Offline text-only change comparison; no crawling or notifications |
+| You compare invoices with purchase orders by hand | [Invoice reconciliation walkthrough](10-rpa-invoice-reconciliation/PANEL.md) | See a fictional comparison without installing anything; the local demo exports a CSV of discrepancies and missing records |
 
 ## A predictable project workflow
 
@@ -44,6 +45,6 @@ This portfolio was developed with AI assistance and human review. AI tools can h
 ## Current limits
 
 - This repository is a **portfolio-in-progress**.
-- Eight numbered projects are now integrated in main with source, synthetic examples and tests; project 04–08 workflows are **prototypes**, not client-ready products. Passing CI/test results must be verified for the exact commit before claiming success.
+- The numbered cases include browser demos, local tools and case studies. The invoice panel runs locally; its linked walkthrough can be read on GitHub. Passing CI/test results must be verified for the exact commit before claiming success.
 - No prototype is represented as a completed customer contract or production deployment.
 - No paid-client references, fabricated testimonials or invented performance metrics are used.
