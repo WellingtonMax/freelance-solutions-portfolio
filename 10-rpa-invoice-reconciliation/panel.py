@@ -94,8 +94,9 @@ def render(invoices, orders, results=None, error=None, review_only=False):
         <th scope="col">Nota</th><th scope="col">Pedido</th><th scope="col">Nota R$</th><th scope="col">Pedido R$</th>
         <th scope="col">Diferença</th><th scope="col">Status</th></tr></thead><tbody>{rows}</tbody></table></div>""" if rows else ("<p>Nenhum registro para revisar.</p>" if review_only else "<p>Nenhum registro para comparar.</p>")
     alert = f'<p role="alert" class="alert">{escape(error)}</p>' if error else ""
-    export = '<button name="action" value="export">Exportar CSV</button>' if results is not None else ""
+    export = '<button id="export-csv" name="action" value="export">Exportar CSV</button>' if results is not None else ""
     checked = " checked" if review_only else ""
+    comparison = f'<div id="comparison-result">{summary}{table}</div>' if results is not None else ""
     return f"""<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Painel de conciliação · Demo</title>
 <style>
 *{{box-sizing:border-box}}body{{margin:0;background:#eff3f7;color:#172b42;font:16px/1.5 system-ui,sans-serif}}main{{max-width:1050px;margin:auto;padding:clamp(16px,4vw,48px)}}h1{{line-height:1.08;margin:.2em 0}}header p{{color:#3c536b}}form,.table{{background:white;border:1px solid #cbd9e5;border-radius:14px;padding:18px}}.inputs{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}}label{{display:block;font-weight:650;margin:.45rem 0}}textarea{{width:100%;min-height:115px;border:1px solid #8096ab;border-radius:8px;padding:10px;font:14px/1.45 monospace}}input{{max-width:100%}}button{{background:#194065;color:white;border:0;padding:10px 16px;border-radius:8px;font:inherit;font-weight:650;margin:.4rem .3rem 0 0}}.reset{{display:inline-block;padding:10px;color:#194065;font-weight:650}}:focus-visible{{outline:3px solid #0c76c6;outline-offset:3px}}.alert{{color:#8b2220}}.table{{margin:16px 0;overflow:auto}}table{{width:100%;border-collapse:collapse;text-align:left}}caption{{font-weight:700;text-align:left}}th,td{{padding:.5em;border-bottom:1px solid #dbe4ee;white-space:nowrap}}.format{{margin:.15rem 0 .65rem;color:#3c536b;font-size:.875rem;overflow-wrap:anywhere}}.tag{{font-weight:700;color:#194065}}
@@ -105,22 +106,31 @@ def render(invoices, orders, results=None, error=None, review_only=False):
 <div><label for="invoices">CSV de notas</label><textarea id="invoices" name="invoices" aria-describedby="notes-format">{escape(invoices)}</textarea><p id="notes-format" class="format">Cabeçalho: <code>{",".join(INVOICE_HEADER)}</code></p><label for="fi">Abrir arquivo de notas</label><input id="fi" type="file" accept=".csv,text/csv"></div>
 <div><label for="orders">CSV de pedidos</label><textarea id="orders" name="orders" aria-describedby="orders-format">{escape(orders)}</textarea><p id="orders-format" class="format">Cabeçalho: <code>{",".join(ORDER_HEADER)}</code></p><label for="fo">Abrir arquivo de pedidos</label><input id="fo" type="file" accept=".csv,text/csv"></div>
 </div><p id="file-info" role="status">Cole o conteúdo ou abra um CSV em UTF-8. Separe as colunas por vírgula e use ponto no valor (ex.: 125.50). Limite de 250 KB por arquivo.</p>
-<label><input type="checkbox" name="scope" value="review"{checked}> Só mostrar e exportar o que precisa de revisão</label>
-<button name="action" value="compare">Comparar CSVs</button>{export}<a class="reset" href="/">Restaurar exemplo</a></form>{alert}{summary}{table}</main>
+<label><input id="review-scope" type="checkbox" name="scope" value="review"{checked}> Só mostrar e exportar o que precisa de revisão</label>
+<button name="action" value="compare">Comparar CSVs</button>{export}<a class="reset" href="/">Restaurar exemplo</a></form>{alert}<p id="stale-result" role="status" hidden>Dados alterados. Compare novamente antes de exportar.</p>{comparison}</main>
 <script>
+function invalidateComparison() {{
+  const result=document.getElementById('comparison-result');
+  if(!result || result.hidden) return;
+  result.hidden=true;
+  document.getElementById('export-csv').hidden=true;
+  document.getElementById('stale-result').hidden=false;
+}}
+document.getElementById('review-scope').addEventListener('change',invalidateComparison);
 for (const [fileId, field] of [['fi','invoices'],['fo','orders']]) {{
   const input=document.getElementById(fileId), area=document.getElementById(field), info=document.getElementById('file-info');
   let readVersion=0;
   input.addEventListener('change', async () => {{
     const version=++readVersion, f=input.files[0];
     if(!f) {{ area.setCustomValidity(''); return; }}
+    invalidateComparison();
     const isCurrent=()=>version===readVersion && input.files[0]===f;
     area.value=''; area.setCustomValidity('Carregando arquivo.');
     if(f.size>250000) {{ area.setCustomValidity('Arquivo acima de 250 KB.'); info.textContent='Arquivo acima de 250 KB.'; return; }}
     try {{ const s=await f.text(); if(!isCurrent()) return; area.value=s; area.setCustomValidity(''); info.textContent='Arquivo carregado.'; }}
     catch {{ if(!isCurrent()) return; area.setCustomValidity('Não foi possível ler o arquivo.'); info.textContent='Não foi possível ler o arquivo.'; }}
   }});
-  area.addEventListener('input', () => {{ ++readVersion; area.setCustomValidity(''); }});
+  area.addEventListener('input', () => {{ ++readVersion; area.setCustomValidity(''); invalidateComparison(); }});
 }}
 </script></html>"""
 

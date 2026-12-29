@@ -84,6 +84,35 @@ async function main() {
     await page.locator('#fi').setInputFiles([]);
     await page.evaluate(()=>window.pendingReads['slow.csv'].reject(new Error('cleared')));
     assert.equal(await page.locator('#invoices').evaluate(el=>el.validationMessage),'');
+    // An already-reviewed table must not silently describe different data
+    // from the export after an edit, scope change or file replacement.
+    await page.goto(url);
+    const compareButton=page.getByRole('button',{name:'Comparar CSVs'});
+    const exportButton=page.getByRole('button',{name:'Exportar CSV'});
+    const assertStale=async()=>{
+      assert.equal(await page.locator('table').isVisible(),false);
+      assert.equal(await exportButton.isVisible(),false);
+      assert.equal(await page.getByText('Dados alterados. Compare novamente antes de exportar.').isVisible(),true);
+    };
+    await compareButton.click();
+    assert.equal(await exportButton.isVisible(),true);
+    await page.locator('#invoices').fill(manualCSV);
+    await assertStale();
+    await compareAndExport('NF-manual');
+    await page.locator('input[name=scope]').check();
+    await assertStale();
+    await compareButton.click();
+    assert.equal(await exportButton.isVisible(),true);
+    assert.doesNotMatch(await page.locator('table').innerText(),/NF-manual/);
+    await page.locator('#fi').setInputFiles(file('slow-replace.csv',newCSV));
+    await page.waitForFunction(()=>Boolean(window.pendingReads['slow-replace.csv']));
+    await assertStale();
+    await page.evaluate(value=>window.pendingReads['slow-replace.csv'].resolve(value),newCSV);
+    await page.waitForFunction(value=>document.querySelector('#invoices').value===value,newCSV);
+    await assertStale();
+    await page.locator('input[name=scope]').uncheck();
+    await compareAndExport('NF-new');
+    console.log('PASS changed input, filter and new file invalidate previous results and export');
     assert.deepEqual(errors,[]);
     console.log('PASS clearing the selection cancels stale errors');
     await ctx.close();

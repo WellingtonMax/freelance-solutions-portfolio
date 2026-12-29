@@ -5,8 +5,8 @@ const markup = execFileSync(process.env.PYTHON || 'python', ['-c', 'from panel i
 const code = markup.split('<script>')[1].split('</script>')[0];
 function fresh() {
   const elements = {};
-  for (const id of ['fi','fo','invoices','orders','file-info']) {
-    elements[id] = {files:[], value:'', validity:'', textContent:'', events:{},
+  for (const id of ['fi','fo','invoices','orders','file-info','review-scope','comparison-result','export-csv','stale-result']) {
+    elements[id] = {files:[], value:'', validity:'', textContent:'', hidden:id==='stale-result', events:{},
       addEventListener(name, cb){this.events[name]=cb;},
       setCustomValidity(s){this.validity=s;}};
   }
@@ -48,7 +48,17 @@ async function checkCurrentFailure() {
   e.orders.value='manual orders';e.orders.events.input();
   assert.equal(e.orders.validity,'');
 }
+async function checkStaleResults() {
+  for(const change of [e=>e.invoices.events.input(), e=>e.orders.events.input(),
+   e=>e['review-scope'].events.change(), async e=>{e.fi.files=[{size:1,text:async()=> 'new'}]; await e.fi.events.change();}]) {
+    const e=fresh();
+    await change(e);
+    assert.equal(e['comparison-result'].hidden,true);
+    assert.equal(e['export-csv'].hidden,true);
+    assert.equal(e['stale-result'].hidden,false);
+  }
+}
 (async()=>{let failed=0;
- for(const f of [checkManual,checkOldFailure,checkClearedSelection,checkCurrentFailure]){
+ for(const f of [checkManual,checkOldFailure,checkClearedSelection,checkCurrentFailure,checkStaleResults]){
   try{await f();console.log('PASS',f.name)}catch(e){failed++;console.log('FAIL',f.name,e.message)}
  }process.exitCode=failed?1:0;})();
