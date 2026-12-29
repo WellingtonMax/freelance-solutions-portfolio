@@ -48,6 +48,8 @@ jobs:
           node-version: '22.15.0'
       - name: Verify Node.js runtime
         run: node --version
+      - name: Reconciliation CSV import concurrency
+        run: node 10-rpa-invoice-reconciliation/test_import_race.cjs
       - name: Excel Rescue
         working-directory: 01-excel-rescue
         run: python -m unittest discover -v

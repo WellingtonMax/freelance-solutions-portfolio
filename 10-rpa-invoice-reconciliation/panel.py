@@ -110,14 +110,17 @@ def render(invoices, orders, results=None, error=None, review_only=False):
 <script>
 for (const [fileId, field] of [['fi','invoices'],['fo','orders']]) {{
   const input=document.getElementById(fileId), area=document.getElementById(field), info=document.getElementById('file-info');
+  let readVersion=0;
   input.addEventListener('change', async () => {{
-    const f=input.files[0]; if(!f) return;
+    const version=++readVersion, f=input.files[0];
+    if(!f) {{ area.setCustomValidity(''); return; }}
+    const isCurrent=()=>version===readVersion && input.files[0]===f;
     area.value=''; area.setCustomValidity('Carregando arquivo.');
     if(f.size>250000) {{ area.setCustomValidity('Arquivo acima de 250 KB.'); info.textContent='Arquivo acima de 250 KB.'; return; }}
-    try {{ const s=await f.text(); if(input.files[0]!==f) return; area.value=s; area.setCustomValidity(''); info.textContent='Arquivo carregado.'; }}
-    catch {{ area.setCustomValidity('Não foi possível ler o arquivo.'); info.textContent='Não foi possível ler o arquivo.'; }}
+    try {{ const s=await f.text(); if(!isCurrent()) return; area.value=s; area.setCustomValidity(''); info.textContent='Arquivo carregado.'; }}
+    catch {{ if(!isCurrent()) return; area.setCustomValidity('Não foi possível ler o arquivo.'); info.textContent='Não foi possível ler o arquivo.'; }}
   }});
-  area.addEventListener('input', () => area.setCustomValidity(''));
+  area.addEventListener('input', () => {{ ++readVersion; area.setCustomValidity(''); }});
 }}
 </script></html>"""
 
